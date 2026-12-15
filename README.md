@@ -14,29 +14,8 @@
 - **Backend / Auth / Database**: Supabase (`@supabase/supabase-js`)
 - **Multilingual UI**: English / Hindi / Odia switcher (`Noto Sans Devanagari` & `Noto Sans Oriya`)
 
-## How to Run Locally
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Copy `.env.example` to `.env` and fill in your two Supabase project values:
-   ```bash
-   VITE_SUPABASE_URL=your_supabase_project_url
-   VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
-   ```
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
 
-## Build for Production
-
-```bash
-npm run build
-```
-
-The production output is generated in `dist/`.
 
 
 
