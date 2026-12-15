@@ -38,22 +38,6 @@ npm run build
 
 The production output is generated in `dist/`.
 
-## Deploy to Vercel
 
-1. Push this repository to GitHub and import it in Vercel.
-2. Add the two environment variables in Vercel Project Settings:
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_ANON_KEY`
-3. Set Build Command to `npm run build` and Output Directory to `dist`.
-4. `vercel.json` is already included to rewrite all routes to `/index.html` for React Router.
 
-## 2-Minute Demo Script
-
-1. **Register a Tutor**: Open `/register`, choose **I am a Tutor**, fill in details (subjects, classes, fee, city), and submit. You will see *"Your profile is pending admin approval."*
-2. **Admin Approves Tutor**: Log out, open `/login`, click **Fill** in the Admin Demo box (`admin@careerbridge.demo` / `Admin@123`), sign in, open **Approvals**, and click **Approve** on the newly registered tutor.
-3. **Student Takes Aptitude Test**: Log out, register a new **Student** account on `/register`, and complete the 20-question **Aptitude Test**.
-4. **Career Match & Exam Roadmap**: View your skill bars and top interests, open **Career Matches** to inspect your top 3 courses, and open the **Exam Roadmap** checklist.
-5. **Find Tutor & Send Request**: Open **Find Tutor**, filter by city/subject/class, and click **Send request** on the approved tutor.
-6. **Tutor Accepts Request**: Log out, log in as the Tutor, and click **Accept** on the student's request on the Tutor Dashboard.
-7. **Student Sees Contact Info**: Log back in as the Student, open **My Requests**, and see the unlocked tutor phone number and email.
 
