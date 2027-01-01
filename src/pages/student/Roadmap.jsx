@@ -200,3 +200,14 @@ export default function Roadmap() {
     </div>
   )
 }
+
+
+
+
+
+/*
+  FILE: Indicative exam and subject preparation roadmap page for a chosen course.
+  CONTAINS: Roadmap component with course selector, interactive exam order checklist, subject checklist, and Find Tutor links.
+  IMPORTS FROM: react, react-router-dom, lucide-react, ../../components/CourseIcon, ../../context/AuthContext, ../../data/courses, ../../i18n/translations, ../../services/api.
+  USED BY: src/App.jsx.
+*/

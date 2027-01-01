@@ -60,3 +60,14 @@ export function recommendCourses({ reasoning = 0, numerical = 0, language = 0, i
 
   return scored.sort((a, b) => b.matchPercent - a.matchPercent).slice(0, 3)
 }
+
+
+
+
+
+/*
+  FILE: Pure rule-based career recommendation engine with no AI or external calls.
+  CONTAINS: recommendCourses function that scores courses by weighted aptitude and interests and returns the top 3 matches with explanations.
+  IMPORTS FROM: ../data/courses.
+  USED BY: src/pages/student/Test.jsx, src/pages/student/CareerMatch.jsx.
+*/

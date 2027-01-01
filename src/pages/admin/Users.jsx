@@ -158,3 +158,14 @@ export default function Users() {
     </div>
   )
 }
+
+
+
+
+
+/*
+  FILE: Admin directory listing all registered students and tutors on the platform.
+  CONTAINS: Users component rendering Students table and Tutors table with city, fee, and status badges.
+  IMPORTS FROM: react, react-router-dom, lucide-react, ../../i18n/translations, ../../services/api.
+  USED BY: src/App.jsx.
+*/

@@ -35,3 +35,14 @@ export default function LanguageSwitcher() {
     </div>
   )
 }
+
+
+
+
+
+/*
+  FILE: Language toggle button group for switching between English, Hindi, and Odia.
+  CONTAINS: LANGUAGES array and LanguageSwitcher component.
+  IMPORTS FROM: lucide-react, ../i18n/translations.
+  USED BY: src/components/Navbar.jsx.
+*/

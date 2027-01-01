@@ -143,3 +143,14 @@ export default function Login() {
     </div>
   )
 }
+
+
+
+
+
+/*
+  FILE: Login page for Student, Tutor, and Admin accounts.
+  CONTAINS: Login component with email/password form, Admin demo Fill button, role-based redirect, and error banner.
+  IMPORTS FROM: react, react-router-dom, lucide-react, ../context/AuthContext, ../i18n/translations, ../services/api.
+  USED BY: src/App.jsx.
+*/

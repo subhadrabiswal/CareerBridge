@@ -425,3 +425,14 @@ export async function getAllUsers() {
   }
 }
 
+
+
+
+
+
+/*
+  FILE: Central API service holding all Supabase auth and database calls.
+  CONTAINS: friendlyError helper plus functions for auth, profiles, student/tutor signup, test results, tutor search, requests, tutor dashboard, and admin stats/approvals/users.
+  IMPORTS FROM: ../lib/supabase.
+  USED BY: src/context/AuthContext.jsx, src/pages/Login.jsx, src/pages/Register.jsx, src/pages/student/Dashboard.jsx, src/pages/student/Test.jsx, src/pages/student/Result.jsx, src/pages/student/CareerMatch.jsx, src/pages/student/Roadmap.jsx, src/pages/student/FindTutor.jsx, src/pages/student/MyRequests.jsx, src/pages/tutor/Dashboard.jsx, src/pages/admin/Dashboard.jsx, src/pages/admin/TutorApproval.jsx, src/pages/admin/Users.jsx.
+*/

@@ -114,3 +114,14 @@ export default function TutorCard({
     </div>
   )
 }
+
+
+
+
+
+/*
+  FILE: Reusable card showing an approved tutor's details and a Send request button.
+  CONTAINS: TutorCard component displaying name, rating, experience, location, monthly fee, subjects, classes, and request action.
+  IMPORTS FROM: lucide-react, ../i18n/translations.
+  USED BY: src/pages/student/FindTutor.jsx.
+*/

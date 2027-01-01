@@ -36,3 +36,14 @@ export default function CourseIcon({ name }) {
   )
 }
 
+
+
+
+
+
+/*
+  FILE: Helper component that maps a course icon name string to a Lucide icon inside a rounded square.
+  CONTAINS: ICON_MAP dictionary and CourseIcon component.
+  IMPORTS FROM: lucide-react.
+  USED BY: src/pages/student/CareerMatch.jsx, src/pages/student/Roadmap.jsx.
+*/

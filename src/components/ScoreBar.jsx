@@ -17,3 +17,14 @@ export default function ScoreBar({ label, score, colorClass = 'bg-teal-600' }) {
   )
 }
 
+
+
+
+
+
+/*
+  FILE: Simple CSS div-based progress bar for displaying percentage skill scores.
+  CONTAINS: ScoreBar component rendering label, percentage value, and filled bar.
+  IMPORTS FROM: None.
+  USED BY: src/pages/student/Result.jsx.
+*/

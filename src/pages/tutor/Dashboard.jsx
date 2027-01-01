@@ -249,3 +249,14 @@ export default function TutorDashboard() {
     </div>
   )
 }
+
+
+
+
+
+/*
+  FILE: Tutor dashboard showing profile approval status, summary, and incoming student requests.
+  CONTAINS: TutorDashboard component with approval status banner, profile card, and Accept/Reject buttons for student requests.
+  IMPORTS FROM: react, lucide-react, ../../context/AuthContext, ../../i18n/translations, ../../services/api.
+  USED BY: src/App.jsx.
+*/

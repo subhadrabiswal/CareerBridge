@@ -87,3 +87,14 @@ export function useAuth() {
   return ctx
 }
 
+
+
+
+
+
+/*
+  FILE: React context managing the signed-in user session, profile, and logout state.
+  CONTAINS: AuthProvider, loadProfileWithRetry helper, useAuth hook, and auth state listener.
+  IMPORTS FROM: react, ../services/api.
+  USED BY: src/App.jsx, src/components/Navbar.jsx, src/components/ProtectedRoute.jsx, src/pages/Landing.jsx, src/pages/Login.jsx, src/pages/student/Dashboard.jsx, src/pages/student/Test.jsx, src/pages/student/Result.jsx, src/pages/student/CareerMatch.jsx, src/pages/student/Roadmap.jsx, src/pages/student/FindTutor.jsx, src/pages/student/MyRequests.jsx, src/pages/tutor/Dashboard.jsx.
+*/

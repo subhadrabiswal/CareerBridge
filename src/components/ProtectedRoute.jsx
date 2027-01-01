@@ -35,3 +35,14 @@ export default function ProtectedRoute({ allowedRole, children }) {
 
   return children
 }
+
+
+
+
+
+/*
+  FILE: Route guard component that restricts pages by login state and user role.
+  CONTAINS: roleHomePath helper and ProtectedRoute component with loading spinner and redirects.
+  IMPORTS FROM: react-router-dom, ../context/AuthContext, ../i18n/translations.
+  USED BY: src/App.jsx.
+*/

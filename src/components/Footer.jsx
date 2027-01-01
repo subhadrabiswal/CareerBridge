@@ -10,3 +10,14 @@ export default function Footer() {
     </footer>
   )
 }
+
+
+
+
+
+/*
+  FILE: Page footer component displayed at the bottom of every screen.
+  CONTAINS: Footer component showing the translated Career Bridge team and hackathon credit.
+  IMPORTS FROM: ../i18n/translations.
+  USED BY: src/App.jsx.
+*/

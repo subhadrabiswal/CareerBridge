@@ -174,3 +174,14 @@ export default function TutorApproval() {
     </div>
   )
 }
+
+
+
+
+
+/*
+  FILE: Admin tutor verification queue for approving or rejecting pending tutor accounts.
+  CONTAINS: TutorApproval component listing pending tutors with qualification, fee, location, subjects, and Approve/Reject buttons.
+  IMPORTS FROM: react, react-router-dom, lucide-react, ../../i18n/translations, ../../services/api.
+  USED BY: src/App.jsx.
+*/

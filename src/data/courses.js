@@ -248,3 +248,14 @@ export const COURSES = [
   },
 ]
 
+
+
+
+
+
+/*
+  FILE: Static catalog of career courses, aptitude weights, interests, and Odisha/national exams.
+  CONTAINS: COURSES array with 11 courses, icon names, score weights, and exam/subject roadmaps.
+  IMPORTS FROM: None.
+  USED BY: src/utils/recommender.js, src/pages/student/Roadmap.jsx.
+*/

@@ -94,3 +94,14 @@ export default function Landing() {
     </div>
   )
 }
+
+
+
+
+
+/*
+  FILE: Public home landing page introducing Career Bridge and the 4-step student journey.
+  CONTAINS: Landing component with hero section, Register/Login buttons, and 4 journey step cards.
+  IMPORTS FROM: react-router-dom, lucide-react, ../context/AuthContext, ../i18n/translations.
+  USED BY: src/App.jsx.
+*/

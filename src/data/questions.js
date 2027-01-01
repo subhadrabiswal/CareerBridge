@@ -28,12 +28,12 @@ export const QUESTIONS = [
       or: 'ଯେପରି କଟକ ମହାନଦୀ କୂଳରେ, ସେହିପରି ସମ୍ବଲପୁର କେଉଁ ନଦୀ ପାଖରେ ଅଛି?',
     },
     options: [
-      { label: { en: 'Ganga', hi: 'गंगा', or: 'ଗଙ୍ଗା' } },
       { label: { en: 'Mahanadi', hi: 'महानदी', or: 'ମହାନଦୀ' } },
+      { label: { en: 'Ganga', hi: 'गंगा', or: 'ଗଙ୍ଗା' } },
       { label: { en: 'Yamuna', hi: 'यमुना', or: 'ଯମୁନା' } },
       { label: { en: 'Godavari', hi: 'गोदावरी', or: 'ଗୋଦାବରୀ' } },
     ],
-    correctIndex: 1,
+    correctIndex: 0,
   },
   {
     id: 'r3',
@@ -471,3 +471,14 @@ export const QUESTIONS = [
     ],
   },
 ]
+
+
+
+
+
+/*
+  FILE: Static bank of 20 aptitude and interest test questions in English, Hindi, and Odia.
+  CONTAINS: QUESTIONS array (5 Reasoning, 5 Numerical, 5 Language, and 5 Interest questions with options).
+  IMPORTS FROM: None.
+  USED BY: src/pages/student/Test.jsx.
+*/

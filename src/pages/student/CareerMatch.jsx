@@ -170,3 +170,14 @@ export default function CareerMatch() {
     </div>
   )
 }
+
+
+
+
+
+/*
+  FILE: Career match page displaying the student's top 3 rule-based course suggestions.
+  CONTAINS: CareerMatch component with buildLocalizedReason helper, CourseIcon cards, match %, Why this suggestion box, and roadmap/tutor links.
+  IMPORTS FROM: react, react-router-dom, lucide-react, ../../components/CourseIcon, ../../context/AuthContext, ../../i18n/translations, ../../services/api, ../../utils/recommender.
+  USED BY: src/App.jsx.
+*/

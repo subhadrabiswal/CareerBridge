@@ -987,3 +987,14 @@ export function useLanguage() {
   if (!ctx) throw new Error('useLanguage must be used inside LanguageProvider')
   return ctx
 }
+
+
+
+
+
+/*
+  FILE: Global language dictionary and context for English, Hindi, and Odia UI text.
+  CONTAINS: translations, SUBJECT_TRANSLATIONS, CITY_TRANSLATIONS, INTEREST_TRANSLATIONS, STATUS_TRANSLATIONS, LanguageProvider, and useLanguage hook.
+  IMPORTS FROM: react.
+  USED BY: src/App.jsx, src/components/Footer.jsx, src/components/LanguageSwitcher.jsx, src/components/Navbar.jsx, src/components/ProtectedRoute.jsx, src/components/Stepper.jsx, src/components/TutorCard.jsx, src/pages/Landing.jsx, src/pages/Login.jsx, src/pages/Register.jsx, src/pages/student/Dashboard.jsx, src/pages/student/Test.jsx, src/pages/student/Result.jsx, src/pages/student/CareerMatch.jsx, src/pages/student/Roadmap.jsx, src/pages/student/FindTutor.jsx, src/pages/student/MyRequests.jsx, src/pages/tutor/Dashboard.jsx, src/pages/admin/Dashboard.jsx, src/pages/admin/TutorApproval.jsx, src/pages/admin/Users.jsx.
+*/

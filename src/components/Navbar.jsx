@@ -140,3 +140,14 @@ export default function Navbar() {
     </header>
   )
 }
+
+
+
+
+
+/*
+  FILE: Top navigation bar with brand link, role-based links, language switcher, and logout button.
+  CONTAINS: Navbar component with desktop/mobile menus and landing-page link hiding.
+  IMPORTS FROM: react, react-router-dom, lucide-react, ../context/AuthContext, ../i18n/translations, ./LanguageSwitcher.
+  USED BY: src/App.jsx.
+*/

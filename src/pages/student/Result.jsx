@@ -129,3 +129,14 @@ export default function Result() {
     </div>
   )
 }
+
+
+
+
+
+/*
+  FILE: Aptitude test results page showing skill scores and top interest areas.
+  CONTAINS: Result component rendering ScoreBar items for Reasoning, Numerical, Language, top interest tags, and Career Match link.
+  IMPORTS FROM: react, react-router-dom, lucide-react, ../../components/ScoreBar, ../../context/AuthContext, ../../i18n/translations, ../../services/api.
+  USED BY: src/App.jsx.
+*/

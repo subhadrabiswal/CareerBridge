@@ -284,3 +284,14 @@ export default function FindTutor() {
     </div>
   )
 }
+
+
+
+
+
+/*
+  FILE: Student tutor search page for discovering approved local tutors and sending requests.
+  CONTAINS: FindTutor component with city/subject/class/sort filters, Search/Reset buttons, TutorCard grid, and sendTutorRequest handler.
+  IMPORTS FROM: react, react-router-dom, lucide-react, ../../components/TutorCard, ../../context/AuthContext, ../../data/cities, ../../i18n/translations, ../../services/api.
+  USED BY: src/App.jsx.
+*/

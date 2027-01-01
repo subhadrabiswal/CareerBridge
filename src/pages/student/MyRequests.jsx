@@ -194,3 +194,14 @@ export default function MyRequests() {
     </div>
   )
 }
+
+
+
+
+
+/*
+  FILE: Student requests tracker showing Pending, Accepted, and Rejected tutor requests.
+  CONTAINS: MyRequests component displaying request cards, status badges, and unlocked tutor phone and email for accepted requests.
+  IMPORTS FROM: react, react-router-dom, lucide-react, ../../context/AuthContext, ../../i18n/translations, ../../services/api.
+  USED BY: src/App.jsx.
+*/

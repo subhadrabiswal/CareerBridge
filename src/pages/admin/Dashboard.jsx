@@ -117,3 +117,14 @@ export default function AdminDashboard() {
     </div>
   )
 }
+
+
+
+
+
+/*
+  FILE: Admin overview dashboard showing platform counts and links to approvals and users.
+  CONTAINS: AdminDashboard component displaying Students, Tutors, Pending Tutors, and Total Requests stat cards plus navigation cards.
+  IMPORTS FROM: react, react-router-dom, lucide-react, ../../i18n/translations, ../../services/api.
+  USED BY: src/App.jsx.
+*/

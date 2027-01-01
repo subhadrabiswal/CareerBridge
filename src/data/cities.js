@@ -12,7 +12,6 @@ export const CITIES = [
   'Boudh',
   'Cuttack',
   'Deogarh',
-  'Dhenkanal',
   'Jagatsinghpur',
   'Jajpur',
   'Jeypore',
@@ -23,6 +22,7 @@ export const CITIES = [
   'Malkangiri',
   'Nabarangpur',
   'Nayagarh',
+  'Dhenkanal',
   'Nuapada',
   'Paralakhemundi',
   'Phulbani',
@@ -36,3 +36,14 @@ export const CITIES = [
   'Other',
 ]
 
+
+
+
+
+
+/*
+  FILE: Static list of major Odisha cities and towns sorted A-Z with Other at the end.
+  CONTAINS: CITIES array used in tutor registration and tutor search dropdowns.
+  IMPORTS FROM: None.
+  USED BY: src/pages/Register.jsx, src/pages/student/FindTutor.jsx.
+*/

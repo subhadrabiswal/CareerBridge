@@ -428,3 +428,14 @@ export default function Register() {
     </div>
   )
 }
+
+
+
+
+
+/*
+  FILE: Registration page allowing new users to sign up as a Student or a Tutor.
+  CONTAINS: Register component with role toggle, student class selector, tutor form (city dropdown, subject/class chips), and pending approval screen.
+  IMPORTS FROM: react, react-router-dom, lucide-react, ../data/cities, ../i18n/translations, ../services/api.
+  USED BY: src/App.jsx.
+*/

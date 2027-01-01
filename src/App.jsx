@@ -151,3 +151,14 @@ export default function App() {
     </LanguageProvider>
   )
 }
+
+
+
+
+
+/*
+  FILE: Main router and layout shell for the Career Bridge app.
+  CONTAINS: AppShell with BrowserRouter, public and role-protected Routes, and App wrapping LanguageProvider and AuthProvider.
+  IMPORTS FROM: react-router-dom, ./components/Footer, ./components/Navbar, ./components/ProtectedRoute, ./context/AuthContext, ./i18n/translations, ./pages/Landing, ./pages/Login, ./pages/Register, ./pages/admin/Dashboard, ./pages/admin/TutorApproval, ./pages/admin/Users, ./pages/student/CareerMatch, ./pages/student/Dashboard, ./pages/student/FindTutor, ./pages/student/MyRequests, ./pages/student/Result, ./pages/student/Roadmap, ./pages/student/Test, ./pages/tutor/Dashboard.
+  USED BY: src/main.jsx.
+*/

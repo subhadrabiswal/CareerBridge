@@ -68,3 +68,14 @@ export default function Stepper({ currentStep = 1, hasTestResult = false }) {
     </div>
   )
 }
+
+
+
+
+
+/*
+  FILE: 4-step student journey progress indicator (Test, Career, Roadmap, Tutor).
+  CONTAINS: Stepper component with clickable step badges and completion checkmarks.
+  IMPORTS FROM: react-router-dom, lucide-react, ../i18n/translations.
+  USED BY: src/pages/student/Dashboard.jsx.
+*/

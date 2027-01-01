@@ -217,3 +217,14 @@ export default function AptitudeTest() {
     </div>
   )
 }
+
+
+
+
+
+/*
+  FILE: 20-question Aptitude and Interest test screen for students.
+  CONTAINS: AptitudeTest component with one-question-per-screen UI, progress bar, Back/Next buttons, scoring logic, and saveTestResult call.
+  IMPORTS FROM: react, react-router-dom, lucide-react, ../../context/AuthContext, ../../data/questions, ../../i18n/translations, ../../services/api, ../../utils/recommender.
+  USED BY: src/App.jsx.
+*/

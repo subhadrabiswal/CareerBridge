@@ -209,3 +209,14 @@ export default function StudentDashboard() {
     </div>
   )
 }
+
+
+
+
+
+/*
+  FILE: Student home dashboard showing progress across the 4-step career journey.
+  CONTAINS: StudentDashboard component with Stepper, test status check, and 4 quick-action cards.
+  IMPORTS FROM: react, react-router-dom, lucide-react, ../../components/Stepper, ../../context/AuthContext, ../../i18n/translations, ../../services/api.
+  USED BY: src/App.jsx.
+*/
