@@ -12,6 +12,7 @@ export default function Navbar() {
   const navigate = useNavigate()
   const [menuOpen, setMenuOpen] = useState(false)
 
+  const isLanding = location.pathname === '/'
   const role = profile?.role || user?.user_metadata?.role
 
   async function handleLogout() {
@@ -30,11 +31,13 @@ export default function Navbar() {
   }
 
   const navLinks = !user
-    ? [
-        { to: '/', label: t('navHome') },
-        { to: '/login', label: t('navLogin') },
-        { to: '/register', label: t('navRegister') },
-      ]
+    ? isLanding
+      ? []
+      : [
+          { to: '/', label: t('navHome') },
+          { to: '/login', label: t('navLogin') },
+          { to: '/register', label: t('navRegister') },
+        ]
     : role === 'student'
     ? [
         { to: '/student', label: t('navDashboard') },
@@ -65,13 +68,15 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop links */}
-        <nav className="hidden items-center gap-1.5 md:flex">
-          {navLinks.map((item) => (
-            <Link key={item.to} to={item.to} className={linkClass(item.to)}>
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        {navLinks.length > 0 && (
+          <nav className="hidden items-center gap-1.5 md:flex">
+            {navLinks.map((item) => (
+              <Link key={item.to} to={item.to} className={linkClass(item.to)}>
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        )}
 
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
@@ -88,23 +93,25 @@ export default function Navbar() {
           )}
 
           {/* Mobile menu button */}
-          <button
-            type="button"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            className="inline-flex min-h-[42px] min-w-[42px] items-center justify-center rounded-lg border border-slate-300 text-slate-700 md:hidden"
-            aria-label="Toggle menu"
-          >
-            {menuOpen ? (
-              <X className="h-5 w-5" strokeWidth={1.75} />
-            ) : (
-              <Menu className="h-5 w-5" strokeWidth={1.75} />
-            )}
-          </button>
+          {(navLinks.length > 0 || user) && (
+            <button
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              className="inline-flex min-h-[42px] min-w-[42px] items-center justify-center rounded-lg border border-slate-300 text-slate-700 md:hidden"
+              aria-label="Toggle menu"
+            >
+              {menuOpen ? (
+                <X className="h-5 w-5" strokeWidth={1.75} />
+              ) : (
+                <Menu className="h-5 w-5" strokeWidth={1.75} />
+              )}
+            </button>
+          )}
         </div>
       </div>
 
       {/* Mobile dropdown */}
-      {menuOpen && (
+      {menuOpen && (navLinks.length > 0 || user) && (
         <div className="border-t border-slate-200 bg-white px-4 py-3 md:hidden">
           <div className="flex flex-col gap-1">
             {navLinks.map((item) => (
