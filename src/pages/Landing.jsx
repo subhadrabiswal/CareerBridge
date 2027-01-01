@@ -26,7 +26,7 @@ export default function Landing() {
   ]
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:py-12">
+    <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
       {/* Hero section */}
       <section className="rounded-2xl border border-teal-900/10 bg-teal-800 px-6 py-10 text-white shadow-sm sm:px-10 sm:py-14">
         <span className="inline-block rounded-full bg-amber-400 px-3.5 py-1 text-sm font-bold text-slate-900">

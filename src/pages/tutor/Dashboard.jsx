@@ -9,6 +9,7 @@ import {
   XCircle,
 } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
+import { getDistrictDisplayLabel } from '../../data/locations'
 import { useLanguage } from '../../i18n/translations'
 import { getTutorDashboardData, updateRequestStatus } from '../../services/api'
 
@@ -89,7 +90,7 @@ export default function TutorDashboard() {
   const BannerIcon = banner.Icon
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6 px-4 py-6 sm:py-8">
+    <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
       <div className="flex items-center gap-3 border-b border-slate-200 pb-4">
         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
           <BookOpen className="h-6 w-6" strokeWidth={1.75} />
@@ -147,7 +148,13 @@ export default function TutorDashboard() {
             <p className="flex items-center gap-1.5">
               <MapPin className="h-4 w-4 text-teal-700" strokeWidth={1.75} />
               <span className="font-semibold text-slate-900">{t('locationCardLabel')}</span>{' '}
-              {tutor.location}, {tCity(tutor.city)}
+              {tutor.location}, {getDistrictDisplayLabel(tutor.city, tCity)}
+            </p>
+            <p>
+              <span className="font-semibold text-slate-900">{t('classModeLabel')}:</span>{' '}
+              {t(`mode${tutor.class_mode || 'Offline'}`) !== `mode${tutor.class_mode || 'Offline'}`
+                ? t(`mode${tutor.class_mode || 'Offline'}`)
+                : tutor.class_mode || 'Offline'}
             </p>
             <p>
               <span className="font-semibold text-slate-900">{t('classesCardLabel')}:</span>{' '}
@@ -257,6 +264,6 @@ export default function TutorDashboard() {
 /*
   FILE: Tutor dashboard showing profile approval status, summary, and incoming student requests.
   CONTAINS: TutorDashboard component with approval status banner, profile card, and Accept/Reject buttons for student requests.
-  IMPORTS FROM: react, lucide-react, ../../context/AuthContext, ../../i18n/translations, ../../services/api.
+  IMPORTS FROM: react, lucide-react, ../../context/AuthContext, ../../data/locations, ../../i18n/translations, ../../services/api.
   USED BY: src/App.jsx.
 */

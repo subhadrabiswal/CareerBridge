@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
 import {
-  ArrowLeft,
   CheckCircle2,
   IndianRupee,
   MapPin,
   ShieldCheck,
   XCircle,
 } from 'lucide-react'
+import BackButton from '../../components/BackButton'
+import { getDistrictDisplayLabel } from '../../data/locations'
 import { useLanguage } from '../../i18n/translations'
 import { getPendingTutors, updateTutorStatus } from '../../services/api'
 
@@ -53,7 +53,10 @@ export default function TutorApproval() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-4 py-6 sm:py-8">
+    <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+      <div>
+        <BackButton to="/admin" />
+      </div>
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
         <div className="flex items-center gap-3">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
@@ -66,13 +69,6 @@ export default function TutorApproval() {
             <p className="mt-0.5 text-base text-slate-600">{t('tutorApprovalSubtitle')}</p>
           </div>
         </div>
-        <Link
-          to="/admin"
-          className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-slate-300 px-4 py-2 text-base font-semibold text-slate-700 hover:bg-slate-50"
-        >
-          <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
-          <span>{t('backToDashboard')}</span>
-        </Link>
       </div>
 
       {error && (
@@ -123,7 +119,8 @@ export default function TutorApproval() {
                   <p className="flex items-center gap-1.5 text-base text-slate-700">
                     <MapPin className="h-4 w-4 shrink-0 text-teal-700" strokeWidth={1.75} />
                     <span>
-                      {tutor.location}, {tCity(tutor.city)}
+                      {tutor.location}, {getDistrictDisplayLabel(tutor.city, tCity)} •{' '}
+                      {tutor.class_mode || 'Offline'}
                     </span>
                   </p>
                   <div className="flex flex-wrap gap-1.5 pt-1">
@@ -182,6 +179,6 @@ export default function TutorApproval() {
 /*
   FILE: Admin tutor verification queue for approving or rejecting pending tutor accounts.
   CONTAINS: TutorApproval component listing pending tutors with qualification, fee, location, subjects, and Approve/Reject buttons.
-  IMPORTS FROM: react, react-router-dom, lucide-react, ../../i18n/translations, ../../services/api.
+  IMPORTS FROM: react, lucide-react, ../../components/BackButton, ../../data/locations, ../../i18n/translations, ../../services/api.
   USED BY: src/App.jsx.
 */

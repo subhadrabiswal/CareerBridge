@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { BookOpen, Clock, User } from 'lucide-react'
-import { CITIES } from '../data/cities'
+import BackButton from '../components/BackButton'
+import { DISTRICTS, getDistrictDisplayLabel } from '../data/locations'
 import { useLanguage } from '../i18n/translations'
 import { registerStudent, registerTutor } from '../services/api'
 
@@ -18,6 +19,8 @@ const SUBJECTS = [
 ]
 
 const CLASSES = ['8', '9', '10', '11', '12']
+const CLASS_MODES = ['Online', 'Offline', 'Hybrid']
+const DISTRICT_KEYS = Object.keys(DISTRICTS)
 
 export default function Register() {
   const { t, tSubject, tCity } = useLanguage()
@@ -38,8 +41,9 @@ export default function Register() {
   const [subjects, setSubjects] = useState([])
   const [classes, setClasses] = useState([])
   const [fee, setFee] = useState('')
-  const [city, setCity] = useState('')
-  const [location, setLocation] = useState('')
+  const [district, setDistrict] = useState('')
+  const [area, setArea] = useState('')
+  const [classMode, setClassMode] = useState('Offline')
 
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
@@ -63,7 +67,7 @@ export default function Register() {
     }
 
     if (role === 'tutor') {
-      if (!phone.trim() || !qualification.trim() || !city || !location.trim()) {
+      if (!phone.trim() || !qualification.trim() || !district || !area || !classMode) {
         setError(t('registerErrorTutorFields'))
         return
       }
@@ -104,8 +108,9 @@ export default function Register() {
         subjects,
         classes,
         fee: Number(fee),
-        city,
-        location: location.trim(),
+        city: district,
+        location: area,
+        classMode,
       })
       setSubmitting(false)
 
@@ -119,8 +124,11 @@ export default function Register() {
 
   if (tutorPendingMsg) {
     return (
-      <div className="mx-auto max-w-lg px-4 py-10">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm sm:p-8">
+      <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        <div className="mb-4">
+          <BackButton to="/" />
+        </div>
+        <div className="mx-auto max-w-lg rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm sm:p-8">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
             <Clock className="h-6 w-6" strokeWidth={1.75} />
           </div>
@@ -129,7 +137,7 @@ export default function Register() {
             {t('tutorRegPendingBanner')}
           </p>
           <p className="mt-3 text-base text-slate-600">
-            {t('tutorRegPendingHelp', { city: tCity(city) })}
+            {t('tutorRegPendingHelp', { city: getDistrictDisplayLabel(district, tCity) })}
           </p>
           <button
             type="button"
@@ -143,9 +151,14 @@ export default function Register() {
     )
   }
 
+  const areaOptions = district ? DISTRICTS[district] || [] : []
+
   return (
-    <div className="mx-auto max-w-xl px-4 py-8 sm:py-10">
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+    <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <div className="mb-4">
+        <BackButton to="/" />
+      </div>
+      <div className="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <h1 className="text-2xl font-bold text-slate-900">{t('registerTitle')}</h1>
         <p className="mt-1 text-base text-slate-600">{t('registerSubtitle')}</p>
 
@@ -206,7 +219,10 @@ export default function Register() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-base font-semibold text-slate-800" htmlFor="reg-email">
+            <label
+              className="mb-1.5 block text-base font-semibold text-slate-800"
+              htmlFor="reg-email"
+            >
               {t('emailLabel')}
             </label>
             <input
@@ -221,7 +237,10 @@ export default function Register() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-base font-semibold text-slate-800" htmlFor="reg-password">
+            <label
+              className="mb-1.5 block text-base font-semibold text-slate-800"
+              htmlFor="reg-password"
+            >
               {t('passwordMinLabel')}
             </label>
             <input
@@ -238,7 +257,10 @@ export default function Register() {
 
           {role === 'student' ? (
             <div>
-              <label className="mb-1.5 block text-base font-semibold text-slate-800" htmlFor="classLevel">
+              <label
+                className="mb-1.5 block text-base font-semibold text-slate-800"
+                htmlFor="classLevel"
+              >
                 {t('currentClassLabel')}
               </label>
               <select
@@ -258,7 +280,10 @@ export default function Register() {
             <>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block text-base font-semibold text-slate-800" htmlFor="phone">
+                  <label
+                    className="mb-1.5 block text-base font-semibold text-slate-800"
+                    htmlFor="phone"
+                  >
                     {t('phoneLabel')}
                   </label>
                   <input
@@ -272,7 +297,10 @@ export default function Register() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-base font-semibold text-slate-800" htmlFor="qualification">
+                  <label
+                    className="mb-1.5 block text-base font-semibold text-slate-800"
+                    htmlFor="qualification"
+                  >
                     {t('qualificationLabel')}
                   </label>
                   <input
@@ -289,7 +317,10 @@ export default function Register() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block text-base font-semibold text-slate-800" htmlFor="experience">
+                  <label
+                    className="mb-1.5 block text-base font-semibold text-slate-800"
+                    htmlFor="experience"
+                  >
                     {t('experienceYearsLabel')}
                   </label>
                   <input
@@ -305,7 +336,10 @@ export default function Register() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-base font-semibold text-slate-800" htmlFor="fee">
+                  <label
+                    className="mb-1.5 block text-base font-semibold text-slate-800"
+                    htmlFor="fee"
+                  >
                     {t('monthlyFeeLabel')}
                   </label>
                   <input
@@ -323,37 +357,81 @@ export default function Register() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block text-base font-semibold text-slate-800" htmlFor="city">
-                    {t('cityLabel')}
+                  <label
+                    className="mb-1.5 block text-base font-semibold text-slate-800"
+                    htmlFor="district"
+                  >
+                    {t('districtLabel')}
                   </label>
                   <select
-                    id="city"
-                    value={city}
-                    onChange={(e) => setCity(e.target.value)}
+                    id="district"
+                    value={district}
+                    onChange={(e) => {
+                      setDistrict(e.target.value)
+                      setArea('')
+                    }}
                     className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-200"
                     required
                   >
-                    <option value="">{t('selectCityPlaceholder')}</option>
-                    {CITIES.map((c) => (
-                      <option key={c} value={c}>
-                        {tCity(c)}
+                    <option value="">{t('selectDistrictPlaceholder')}</option>
+                    {DISTRICT_KEYS.map((d) => (
+                      <option key={d} value={d}>
+                        {getDistrictDisplayLabel(d, tCity)}
                       </option>
                     ))}
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-base font-semibold text-slate-800" htmlFor="location">
-                    {t('locationLabel')}
+                  <label
+                    className="mb-1.5 block text-base font-semibold text-slate-800"
+                    htmlFor="area"
+                  >
+                    {t('areaLabel')}
                   </label>
-                  <input
-                    id="location"
-                    type="text"
-                    value={location}
-                    onChange={(e) => setLocation(e.target.value)}
-                    placeholder={t('locationPlaceholder')}
-                    className="min-h-[48px] w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-200"
+                  <select
+                    id="area"
+                    value={area}
+                    onChange={(e) => setArea(e.target.value)}
+                    disabled={!district}
+                    className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-200 disabled:bg-slate-100 disabled:text-slate-400"
                     required
-                  />
+                  >
+                    <option value="">{t('selectAreaPlaceholder')}</option>
+                    {areaOptions.map((a) => (
+                      <option key={a} value={a}>
+                        {a}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <p className="mb-2 text-base font-semibold text-slate-800">{t('classModeLabel')}</p>
+                <div className="grid grid-cols-3 gap-2">
+                  {CLASS_MODES.map((modeOpt) => {
+                    const selected = classMode === modeOpt
+                    return (
+                      <label
+                        key={modeOpt}
+                        className={`flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl border-2 px-3 py-2 text-sm font-bold transition ${
+                          selected
+                            ? 'border-teal-700 bg-teal-50 text-teal-900'
+                            : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                        }`}
+                      >
+                        <input
+                          type="radio"
+                          name="classMode"
+                          value={modeOpt}
+                          checked={selected}
+                          onChange={() => setClassMode(modeOpt)}
+                          className="h-4 w-4 text-teal-700"
+                        />
+                        <span>{t(`mode${modeOpt}`)}</span>
+                      </label>
+                    )
+                  })}
                 </div>
               </div>
 
@@ -435,7 +513,7 @@ export default function Register() {
 
 /*
   FILE: Registration page allowing new users to sign up as a Student or a Tutor.
-  CONTAINS: Register component with role toggle, student class selector, tutor form (city dropdown, subject/class chips), and pending approval screen.
-  IMPORTS FROM: react, react-router-dom, lucide-react, ../data/cities, ../i18n/translations, ../services/api.
+  CONTAINS: Register component with role toggle, student class selector, tutor form (district/area dropdowns, class mode radios, subject/class chips), and pending approval screen.
+  IMPORTS FROM: react, react-router-dom, lucide-react, ../components/BackButton, ../data/locations, ../i18n/translations, ../services/api.
   USED BY: src/App.jsx.
 */

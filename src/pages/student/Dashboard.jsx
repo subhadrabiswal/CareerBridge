@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ClipboardList, GraduationCap, Send, Target, User } from 'lucide-react'
+import { ClipboardList, GraduationCap, Lock, Send, Target, User } from 'lucide-react'
 import Stepper from '../../components/Stepper'
 import { useAuth } from '../../context/AuthContext'
+import { COURSES } from '../../data/courses'
 import { useLanguage } from '../../i18n/translations'
 import { getLatestTestResult, getStudentRequests } from '../../services/api'
 
@@ -44,16 +45,24 @@ export default function StudentDashboard() {
   }, [user])
 
   const studentName = profile?.name || user?.user_metadata?.name || 'Student'
-  const studentClass = profile?.class_level || user?.user_metadata?.class_level || '10'
+  const studentClass =
+    testResult?.details?.classLevel ||
+    profile?.class_level ||
+    user?.user_metadata?.class_level ||
+    '10'
 
-  const hasTestResult = Boolean(testResult)
+  const hasTestResult = Boolean(testResult && testResult.details)
   const hasRequests = requests.length > 0
   const currentStep = !hasTestResult ? 1 : hasRequests ? 4 : 2
 
-  const topCourse = testResult?.top_courses?.[0]?.name || t('readyToExplore')
+  const firstCourseId = testResult?.top_courses?.[0]
+  const topCourse =
+    COURSES.find((c) => c.id === firstCourseId)?.name ||
+    firstCourseId?.name ||
+    t('readyToExplore')
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-4 py-6 sm:py-8">
+    <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="rounded-2xl border border-teal-900/10 bg-teal-800 p-6 text-white shadow-sm">
         <div className="inline-flex items-center gap-2 rounded-full bg-teal-900/50 px-3 py-1 text-sm font-semibold text-teal-100">
@@ -89,7 +98,7 @@ export default function StudentDashboard() {
         </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2">
-          {/* Card 1: Aptitude Test */}
+          {/* Card 1: Start Guidance */}
           <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div>
               <div className="flex items-center justify-between gap-3">
@@ -100,8 +109,9 @@ export default function StudentDashboard() {
                   {t('stepBadge', { num: 1 })}
                 </span>
               </div>
-              <h3 className="mt-4 text-xl font-bold text-slate-900">{t('cardAptitudeTitle')}</h3>
+              <h3 className="mt-4 text-xl font-bold text-slate-900">{t('startGuidanceBtn')}</h3>
               <p className="mt-1 text-base text-slate-600">
+                {t('guidanceShortSummary')} —{' '}
                 {hasTestResult ? t('cardAptitudeDescDone') : t('cardAptitudeDescNew')}
               </p>
             </div>
@@ -110,7 +120,7 @@ export default function StudentDashboard() {
                 to="/student/test"
                 className="inline-flex min-h-[46px] flex-1 items-center justify-center rounded-xl bg-teal-700 px-4 py-2.5 text-base font-bold text-white hover:bg-teal-800"
               >
-                {hasTestResult ? t('retakeTestBtn') : t('startTestBtn')}
+                {hasTestResult ? t('retakeGuidanceBtn') : t('startGuidanceBtn')}
               </Link>
               {hasTestResult && (
                 <Link
@@ -123,39 +133,46 @@ export default function StudentDashboard() {
             </div>
           </div>
 
-          {/* Card 2: Career Match & Roadmap */}
+          {/* Card 2: Career Match & Roadmap (locked until Step 1 has details) */}
           <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div>
               <div className="flex items-center justify-between gap-3">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
                   <Target className="h-6 w-6" strokeWidth={1.75} />
                 </div>
-                <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-900 ring-1 ring-amber-200">
-                  {t('stepsBadge23')}
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-900 ring-1 ring-amber-200">
+                  {!hasTestResult && <Lock className="h-3.5 w-3.5" strokeWidth={1.75} />}
+                  <span>{t('stepsBadge23')}</span>
                 </span>
               </div>
               <h3 className="mt-4 text-xl font-bold text-slate-900">{t('cardCareerTitle')}</h3>
               <p className="mt-1 text-base text-slate-600">
-                {hasTestResult ? t('cardCareerDescDone') : t('cardCareerDescNew')}
+                {hasTestResult ? t('cardCareerDescDone') : t('completeStep1First')}
               </p>
             </div>
             <div className="mt-5 flex flex-wrap gap-2">
-              <Link
-                to={hasTestResult ? '/student/careers' : '/student/test'}
-                className={`inline-flex min-h-[46px] flex-1 items-center justify-center rounded-xl px-4 py-2.5 text-base font-bold ${
-                  hasTestResult
-                    ? 'bg-amber-400 text-slate-900 hover:bg-amber-300'
-                    : 'bg-slate-200 text-slate-600'
-                }`}
-              >
-                {hasTestResult ? t('viewCareerMatchesBtn') : t('takeTestFirstBtn')}
-              </Link>
-              {hasTestResult && (
+              {hasTestResult ? (
+                <>
+                  <Link
+                    to="/student/career"
+                    className="inline-flex min-h-[46px] flex-1 items-center justify-center rounded-xl bg-amber-400 px-4 py-2.5 text-base font-bold text-slate-900 hover:bg-amber-300"
+                  >
+                    {t('viewCareerMatchesBtn')}
+                  </Link>
+                  <Link
+                    to="/student/roadmap"
+                    className="inline-flex min-h-[46px] items-center justify-center rounded-xl border border-slate-300 px-4 py-2.5 text-base font-bold text-slate-700 hover:bg-slate-50"
+                  >
+                    {t('roadmapBtn')}
+                  </Link>
+                </>
+              ) : (
                 <Link
-                  to="/student/roadmap"
-                  className="inline-flex min-h-[46px] items-center justify-center rounded-xl border border-slate-300 px-4 py-2.5 text-base font-bold text-slate-700 hover:bg-slate-50"
+                  to="/student/test"
+                  className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-slate-200 px-4 py-2.5 text-base font-bold text-slate-700 hover:bg-slate-300"
                 >
-                  {t('roadmapBtn')}
+                  <Lock className="h-4 w-4" strokeWidth={1.75} />
+                  <span>{t('completeStep1First')}</span>
                 </Link>
               )}
             </div>
@@ -216,7 +233,7 @@ export default function StudentDashboard() {
 
 /*
   FILE: Student home dashboard showing progress across the 4-step career journey.
-  CONTAINS: StudentDashboard component with Stepper, test status check, and 4 quick-action cards.
-  IMPORTS FROM: react, react-router-dom, lucide-react, ../../components/Stepper, ../../context/AuthContext, ../../i18n/translations, ../../services/api.
+  CONTAINS: StudentDashboard component with Stepper, Start Guidance card, locked Steps 2 & 3 until Step 1 completes, and Tutor/Request links.
+  IMPORTS FROM: react, react-router-dom, lucide-react, ../../components/Stepper, ../../context/AuthContext, ../../data/courses, ../../i18n/translations, ../../services/api.
   USED BY: src/App.jsx.
 */

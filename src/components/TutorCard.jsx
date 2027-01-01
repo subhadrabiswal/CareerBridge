@@ -1,5 +1,22 @@
-import { BadgeCheck, CheckCircle2, IndianRupee, MapPin, Send, Star } from 'lucide-react'
+import {
+  BadgeCheck,
+  Building,
+  CheckCircle2,
+  IndianRupee,
+  Layers,
+  MapPin,
+  Monitor,
+  Send,
+  Star,
+} from 'lucide-react'
+import { getDistrictDisplayLabel } from '../data/locations'
 import { useLanguage } from '../i18n/translations'
+
+function getModeIcon(mode) {
+  if (mode === 'Online') return Monitor
+  if (mode === 'Hybrid') return Layers
+  return Building
+}
 
 export default function TutorCard({
   tutor,
@@ -9,8 +26,10 @@ export default function TutorCard({
 }) {
   const { t, tSubject, tCity } = useLanguage()
 
-  const cityDisplay = tCity(tutor.city)
-  const locationDisplay = tutor.location ? `${tutor.location}, ${cityDisplay}` : cityDisplay
+  const districtDisplay = getDistrictDisplayLabel(tutor.city, tCity)
+  const locationDisplay = tutor.location ? `${tutor.location}, ${districtDisplay}` : districtDisplay
+  const classMode = tutor.class_mode || 'Offline'
+  const ModeIcon = getModeIcon(classMode)
 
   return (
     <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -30,6 +49,13 @@ export default function TutorCard({
           <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-3 py-1 text-sm font-bold text-amber-800 ring-1 ring-amber-200">
             <Star className="h-4 w-4 fill-amber-500 text-amber-500" strokeWidth={1.75} />
             <span>{tutor.rating ? Number(tutor.rating).toFixed(1) : t('ratingNew')}</span>
+          </span>
+        </div>
+
+        <div className="mt-3">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-800">
+            <ModeIcon className="h-3.5 w-3.5 text-teal-700" strokeWidth={1.75} />
+            <span>{t(`mode${classMode}`) !== `mode${classMode}` ? t(`mode${classMode}`) : classMode}</span>
           </span>
         </div>
 
@@ -120,8 +146,8 @@ export default function TutorCard({
 
 
 /*
-  FILE: Reusable card showing an approved tutor's details and a Send request button.
-  CONTAINS: TutorCard component displaying name, rating, experience, location, monthly fee, subjects, classes, and request action.
-  IMPORTS FROM: lucide-react, ../i18n/translations.
+  FILE: Reusable card showing an approved tutor's details, class mode badge, and a Send request button.
+  CONTAINS: TutorCard component displaying name, rating, class mode badge, experience, Area/District, monthly fee, subjects, classes, and request action.
+  IMPORTS FROM: lucide-react, ../data/locations, ../i18n/translations.
   USED BY: src/pages/student/FindTutor.jsx.
 */

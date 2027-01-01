@@ -1,6 +1,7 @@
 import {
   BookOpen,
   Briefcase,
+  Building2,
   Cog,
   Cpu,
   GraduationCap,
@@ -8,7 +9,10 @@ import {
   HeartPulse,
   Landmark,
   Palette,
+  Scale,
+  Shield,
   Stethoscope,
+  TrainFront,
   Wheat,
   Wrench,
 } from 'lucide-react'
@@ -25,6 +29,22 @@ const ICON_MAP = {
   Briefcase,
   Wrench,
   Palette,
+  TrainFront,
+  Building2,
+  Shield,
+  Scale,
+  engineering: Cpu,
+  healthcare: Stethoscope,
+  teaching: BookOpen,
+  civil: Landmark,
+  railways: TrainFront,
+  banking: Building2,
+  defence: Shield,
+  business: Briefcase,
+  agriculture: Wheat,
+  creative: Palette,
+  law: Scale,
+  skilled: Wrench,
 }
 
 export default function CourseIcon({ name }) {
@@ -40,9 +60,8 @@ export default function CourseIcon({ name }) {
 
 
 
-
 /*
-  FILE: Helper component that maps a course icon name string to a Lucide icon inside a rounded square.
+  FILE: Helper component that maps a course icon name or career area id to a Lucide icon inside a rounded square.
   CONTAINS: ICON_MAP dictionary and CourseIcon component.
   IMPORTS FROM: lucide-react.
   USED BY: src/pages/student/CareerMatch.jsx, src/pages/student/Roadmap.jsx.

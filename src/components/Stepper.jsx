@@ -7,7 +7,7 @@ export default function Stepper({ currentStep = 1, hasTestResult = false }) {
 
   const steps = [
     { number: 1, label: t('stepShort1'), to: '/student/test', enabled: true },
-    { number: 2, label: t('stepShort2'), to: '/student/careers', enabled: hasTestResult },
+    { number: 2, label: t('stepShort2'), to: '/student/career', enabled: hasTestResult },
     { number: 3, label: t('stepShort3'), to: '/student/roadmap', enabled: hasTestResult },
     { number: 4, label: t('stepShort4'), to: '/student/tutors', enabled: true },
   ]

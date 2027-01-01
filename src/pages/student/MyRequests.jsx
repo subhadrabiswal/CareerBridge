@@ -10,6 +10,7 @@ import {
   Send,
   XCircle,
 } from 'lucide-react'
+import BackButton from '../../components/BackButton'
 import { useAuth } from '../../context/AuthContext'
 import { useLanguage } from '../../i18n/translations'
 import { getStudentRequests } from '../../services/api'
@@ -54,7 +55,10 @@ export default function MyRequests() {
   }, [user])
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6 px-4 py-6 sm:py-8">
+    <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+      <div>
+        <BackButton />
+      </div>
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
         <div className="flex items-center gap-3">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
@@ -202,6 +206,6 @@ export default function MyRequests() {
 /*
   FILE: Student requests tracker showing Pending, Accepted, and Rejected tutor requests.
   CONTAINS: MyRequests component displaying request cards, status badges, and unlocked tutor phone and email for accepted requests.
-  IMPORTS FROM: react, react-router-dom, lucide-react, ../../context/AuthContext, ../../i18n/translations, ../../services/api.
+  IMPORTS FROM: react, react-router-dom, lucide-react, ../../components/BackButton, ../../context/AuthContext, ../../i18n/translations, ../../services/api.
   USED BY: src/App.jsx.
 */

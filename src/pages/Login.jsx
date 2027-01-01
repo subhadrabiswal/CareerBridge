@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { LogIn, ShieldCheck } from 'lucide-react'
+import BackButton from '../components/BackButton'
 import { useAuth } from '../context/AuthContext'
 import { useLanguage } from '../i18n/translations'
 import { loginUser } from '../services/api'
@@ -48,8 +49,11 @@ export default function Login() {
   }
 
   return (
-    <div className="mx-auto max-w-md px-4 py-8 sm:py-12">
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+    <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <div className="mb-4">
+        <BackButton to="/" />
+      </div>
+      <div className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <div className="flex items-center gap-3">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
             <LogIn className="h-6 w-6" strokeWidth={1.75} />
@@ -151,6 +155,6 @@ export default function Login() {
 /*
   FILE: Login page for Student, Tutor, and Admin accounts.
   CONTAINS: Login component with email/password form, Admin demo Fill button, role-based redirect, and error banner.
-  IMPORTS FROM: react, react-router-dom, lucide-react, ../context/AuthContext, ../i18n/translations, ../services/api.
+  IMPORTS FROM: react, react-router-dom, lucide-react, ../components/BackButton, ../context/AuthContext, ../i18n/translations, ../services/api.
   USED BY: src/App.jsx.
 */

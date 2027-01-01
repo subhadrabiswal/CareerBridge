@@ -1,64 +1,203 @@
-import { COURSES } from '../data/courses'
+import { CAREER_AREAS } from '../data/aptitude.js'
+import { COURSES } from '../data/courses.js'
 
-/**
- * Pure rule-based career recommender (no AI/ML).
- * Scores each course by weighted aptitude (80%) + matching interest areas (20%),
- * and returns structured parts + plain-English explanation.
- */
-export function recommendCourses({ reasoning = 0, numerical = 0, language = 0, interests = [] }) {
-  const topInterests = interests.slice(0, 3)
+export function getMark(marks = {}, subject, classLevel) {
+  if (!marks) return undefined
+  if (Number(classLevel) <= 10 && ['Physics', 'Chemistry', 'Biology'].includes(subject)) {
+    return marks.Science
+  }
+  return marks[subject]
+}
 
-  const scored = COURSES.map((course) => {
-    const aptitudeScore =
-      reasoning * course.weights.reasoning +
-      numerical * course.weights.numerical +
-      language * course.weights.language
+export function marksScore(course, marks = {}, classLevel) {
+  let weightedSum = 0
+  let usedWeight = 0
 
-    const matchedInterests = topInterests.filter((interest) =>
-      course.interests.includes(interest)
-    )
-
-    const interestScore =
-      matchedInterests.length > 0
-        ? Math.min(100, 65 + (matchedInterests.length - 1) * 35)
-        : 20
-
-    const matchPercent = Math.round(aptitudeScore * 0.8 + interestScore * 0.2)
-
-    const scoresList = [
-      { key: 'skillReasoning', label: 'reasoning', value: reasoning },
-      { key: 'skillNumerical', label: 'numerical', value: numerical },
-      { key: 'skillLanguage', label: 'language', value: language },
-    ].sort((a, b) => b.value - a.value)
-
-    const bestSkill = scoresList[0]
-    const secondSkill = scoresList[1]
-    const extraSkill =
-      secondSkill.value >= 60 ? ` and solid ${secondSkill.label} (${secondSkill.value}%)` : ''
-
-    const interestText =
-      matchedInterests.length > 0
-        ? ` plus interest in ${matchedInterests.join(' & ')}`
-        : ` aligned with ${course.interests.join(' / ')} pathways`
-
-    return {
-      ...course,
-      matchPercent: Math.max(10, Math.min(99, matchPercent)),
-      matchedInterests,
-      reasonParts: {
-        bestSkillKey: bestSkill.key,
-        bestScore: bestSkill.value,
-        secondSkillKey: secondSkill.value >= 60 ? secondSkill.key : null,
-        secondScore: secondSkill.value,
-        hasMatchedInterest: matchedInterests.length > 0,
-        interestsToDisplay:
-          matchedInterests.length > 0 ? matchedInterests : course.interests,
-      },
-      reason: `Strong ${bestSkill.label} score (${bestSkill.value}%)${extraSkill}${interestText}.`,
+  Object.entries(course.keySubjects || {}).forEach(([subject, weight]) => {
+    const val = getMark(marks, subject, classLevel)
+    if (val !== undefined && val !== null && val !== '' && !Number.isNaN(Number(val))) {
+      weightedSum += Number(val) * weight
+      usedWeight += weight
     }
   })
 
-  return scored.sort((a, b) => b.matchPercent - a.matchPercent).slice(0, 3)
+  if (usedWeight === 0) return null
+  return weightedSum / usedWeight
+}
+
+export function aptScore(course, result) {
+  const details = result?.details || result || {}
+  const primaryTrack = details.track
+  const secondaryTrack = details.secondaryTrack
+  const trackScores = details.trackScores || {}
+
+  if (course.track === primaryTrack) {
+    return trackScores[primaryTrack] ?? details.aptitudePct ?? null
+  }
+  if (secondaryTrack && course.track === secondaryTrack) {
+    return trackScores[secondaryTrack] ?? details.aptitudePct ?? null
+  }
+  return null
+}
+
+function getAreaName(areaId) {
+  return CAREER_AREAS.find((a) => a.id === areaId)?.name || areaId
+}
+
+function computeFit(course, result) {
+  const details = result?.details || result || {}
+  const classLevel = Number(details.classLevel || 10)
+  const marks = details.marks || {}
+  const interestAreas = details.interestAreas || result?.interests || []
+
+  const mScore = marksScore(course, marks, classLevel)
+  const aScore = aptScore(course, result)
+
+  const primaryArea = interestAreas[0]
+  const secondaryArea = interestAreas[1]
+  const iScore =
+    course.area === primaryArea ? 100 : course.area === secondaryArea ? 70 : 0
+
+  const parts = [
+    [mScore, 0.4],
+    [aScore, 0.3],
+    [iScore, 0.3],
+  ]
+
+  let total = 0
+  let usedWeight = 0
+  parts.forEach(([value, weight]) => {
+    if (value !== null && value !== undefined && !Number.isNaN(value)) {
+      total += value * weight
+      usedWeight += weight
+    }
+  })
+
+  const fit = usedWeight > 0 ? Math.round(total / usedWeight) : 0
+  return { fit, mScore, aScore, iScore }
+}
+
+function buildMatchDetails(course, result, computed, allCourses) {
+  const details = result?.details || result || {}
+  const classLevel = Number(details.classLevel || 10)
+  const marks = details.marks || {}
+  const { fit, mScore } = computed
+
+  const readiness =
+    fit >= 70
+      ? 'Strong match'
+      : fit >= 55
+      ? 'Good match, needs regular effort'
+      : 'Possible with preparation'
+
+  // Check key subjects below 50%
+  const buildUp = []
+  const weakSubjects = []
+  Object.keys(course.keySubjects || {}).forEach((subj) => {
+    const val = getMark(marks, subj, classLevel)
+    if (val !== undefined && Number(val) < 50) {
+      buildUp.push(`Build up: ${subj} (now ${Number(val)}%)`)
+      weakSubjects.push({ subject: subj, score: Number(val) })
+    }
+  })
+
+  // Find a same-area skill or diploma alternative if readiness is below Strong match
+  let alternative = null
+  if (readiness !== 'Strong match') {
+    const sameAreaAlt =
+      allCourses.find(
+        (c) => c.area === course.area && c.id !== course.id && c.level === 'skill'
+      ) ||
+      allCourses.find(
+        (c) => c.area === course.area && c.id !== course.id && c.level === 'diploma'
+      )
+
+    if (sameAreaAlt) {
+      alternative = {
+        id: sameAreaAlt.id,
+        name: sameAreaAlt.name,
+        level: sameAreaAlt.level,
+        about: sameAreaAlt.about,
+      }
+    }
+  }
+
+  // Build plain-English whyText from real marks and interest
+  const areaName = getAreaName(course.area)
+  const markEntries = Object.entries(marks)
+    .map(([k, v]) => [k, Number(v)])
+    .filter(([, v]) => !Number.isNaN(v))
+    .sort((a, b) => b[1] - a[1])
+
+  const strongest = markEntries[0]
+  let whyText = ''
+
+  if (weakSubjects.length > 0 && strongest) {
+    const weak = weakSubjects[0]
+    whyText = `You are interested in ${areaName}. Your ${strongest[0]} is ${strongest[1]}% while ${weak.subject} is ${weak.score}%, so we also show practical paths that fit your strengths.`
+  } else if (strongest && mScore !== null) {
+    whyText = `You are interested in ${areaName}, and your strong ${strongest[0]} (${strongest[1]}%) gives you a great base for ${course.name}.`
+  } else {
+    whyText = `You are interested in ${areaName}, and ${course.name} offers a clear step-by-step path from your current class.`
+  }
+
+  return {
+    ...course,
+    fit,
+    marksScore: mScore !== null ? Math.round(mScore) : null,
+    readiness,
+    buildUp,
+    alternative,
+    whyText,
+  }
+}
+
+export function recommendCourses(result) {
+  const details = result?.details || result || {}
+  const classLevel = Number(details.classLevel || 10)
+  const stream = details.stream || null
+  const marks = details.marks || {}
+  const interestAreas = details.interestAreas || result?.interests || []
+
+  const eligibleCourses = COURSES.filter((course) => {
+    if (classLevel >= 11 && course.needsStream && !course.needsStream.includes(stream)) {
+      return false
+    }
+    return true
+  })
+
+  // 1. Top 3 eligible courses from the student's chosen interest areas
+  const fromChosen = eligibleCourses
+    .filter((course) => interestAreas.includes(course.area))
+    .map((course) => ({
+      course,
+      computed: computeFit(course, result),
+    }))
+    .sort((a, b) => b.computed.fit - a.computed.fit)
+    .slice(0, 3)
+    .map(({ course, computed }) =>
+      buildMatchDetails(course, result, computed, eligibleCourses)
+    )
+
+  // 2. Up to 2 courses from OTHER areas where marksScore >= 70
+  const alsoConsider = eligibleCourses
+    .filter((course) => !interestAreas.includes(course.area))
+    .map((course) => {
+      const mScore = marksScore(course, marks, classLevel)
+      const computed = computeFit(course, result)
+      return { course, mScore, computed }
+    })
+    .filter(({ mScore }) => mScore !== null && mScore >= 70)
+    .sort((a, b) => b.mScore - a.mScore)
+    .slice(0, 2)
+    .map(({ course, computed }) =>
+      buildMatchDetails(course, result, computed, eligibleCourses)
+    )
+
+  return {
+    yourMatches: fromChosen,
+    alsoConsider,
+  }
 }
 
 
@@ -66,8 +205,8 @@ export function recommendCourses({ reasoning = 0, numerical = 0, language = 0, i
 
 
 /*
-  FILE: Pure rule-based career recommendation engine with no AI or external calls.
-  CONTAINS: recommendCourses function that scores courses by weighted aptitude and interests and returns the top 3 matches with explanations.
-  IMPORTS FROM: ../data/courses.
+  FILE: Rule-based course recommender calculating fit from marks, track skill score, and chosen career areas.
+  CONTAINS: getMark, marksScore, aptScore, computeFit, buildMatchDetails, and recommendCourses returning yourMatches and alsoConsider.
+  IMPORTS FROM: ../data/aptitude, ../data/courses.
   USED BY: src/pages/student/Test.jsx, src/pages/student/CareerMatch.jsx.
 */

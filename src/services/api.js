@@ -110,6 +110,7 @@ export async function registerTutor({
   fee,
   city,
   location,
+  classMode,
 }) {
   try {
     // Step 1: Create auth account (trigger creates profiles row)
@@ -138,6 +139,7 @@ export async function registerTutor({
         fee: Number(fee) || 0,
         city,
         location,
+        class_mode: classMode,
       })
       .select()
       .single()
@@ -163,17 +165,18 @@ export async function registerTutor({
 
 // ---------- STUDENT: TEST RESULTS ----------
 
-export async function saveTestResult({ studentId, reasoning, numerical, language, interests, topCourses }) {
+export async function saveTestResult({ studentId, interests, topCourses, details }) {
   try {
     const { data, error } = await supabase
       .from('test_results')
       .insert({
         student_id: studentId,
-        reasoning,
-        numerical,
-        language,
+        reasoning: null,
+        numerical: null,
+        language: null,
         interests,
         top_courses: topCourses,
+        details,
       })
       .select()
       .single()
@@ -195,7 +198,10 @@ export async function getLatestTestResult(studentId) {
       .limit(1)
 
     if (error) return { data: null, error: friendlyError(error, 'Could not load your test results.') }
-    return { data: data?.[0] || null, error: null }
+    const latest = data?.[0] || null
+    // Old rows without details are treated as not done so the student takes the new guidance wizard
+    if (!latest || !latest.details) return { data: null, error: null }
+    return { data: latest, error: null }
   } catch (err) {
     return { data: null, error: friendlyError(err, 'Could not load your test results.') }
   }
@@ -203,13 +209,22 @@ export async function getLatestTestResult(studentId) {
 
 // ---------- STUDENT: TUTOR SEARCH & REQUESTS ----------
 
-export async function searchApprovedTutors({ city = '', subject = '', classLevel = '', sort = 'rating' } = {}) {
+export async function searchApprovedTutors({
+  district = '',
+  area = '',
+  subject = '',
+  classLevel = '',
+  mode = '',
+  sort = 'rating',
+} = {}) {
   try {
     let q = supabase.from('tutors').select('*').eq('status', 'approved')
 
-    if (city) q = q.eq('city', city)
+    if (district) q = q.eq('city', district)
+    if (area) q = q.eq('location', area)
     if (subject) q = q.contains('subjects', [subject])
     if (classLevel) q = q.contains('classes', [String(classLevel)])
+    if (mode) q = q.eq('class_mode', mode)
 
     q = sort === 'fee'
       ? q.order('fee', { ascending: true })

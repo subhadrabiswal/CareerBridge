@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { ArrowLeft, BookOpen, IndianRupee, User, Users as UsersIcon } from 'lucide-react'
+import { BookOpen, IndianRupee, User, Users as UsersIcon } from 'lucide-react'
+import BackButton from '../../components/BackButton'
 import { useLanguage } from '../../i18n/translations'
 import { getAllUsers } from '../../services/api'
 
@@ -39,7 +39,10 @@ export default function Users() {
   const students = profiles.filter((p) => p.role === 'student')
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-4 py-6 sm:py-8">
+    <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+      <div>
+        <BackButton to="/admin" />
+      </div>
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
         <div className="flex items-center gap-3">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
@@ -47,13 +50,6 @@ export default function Users() {
           </div>
           <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">{t('usersListTitle')}</h1>
         </div>
-        <Link
-          to="/admin"
-          className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-slate-300 px-4 py-2 text-base font-semibold text-slate-700 hover:bg-slate-50"
-        >
-          <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
-          <span>{t('backToDashboard')}</span>
-        </Link>
       </div>
 
       {error && (
@@ -166,6 +162,6 @@ export default function Users() {
 /*
   FILE: Admin directory listing all registered students and tutors on the platform.
   CONTAINS: Users component rendering Students table and Tutors table with city, fee, and status badges.
-  IMPORTS FROM: react, react-router-dom, lucide-react, ../../i18n/translations, ../../services/api.
+  IMPORTS FROM: react, lucide-react, ../../components/BackButton, ../../i18n/translations, ../../services/api.
   USED BY: src/App.jsx.
 */

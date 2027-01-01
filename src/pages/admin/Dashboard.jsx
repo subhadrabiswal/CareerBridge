@@ -39,7 +39,7 @@ export default function AdminDashboard() {
   ]
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-4 py-6 sm:py-8">
+    <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
       <div className="flex items-center gap-3 border-b border-slate-200 pb-4">
         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
           <ShieldCheck className="h-6 w-6" strokeWidth={1.75} />

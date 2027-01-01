@@ -65,6 +65,14 @@ function AppShell() {
               }
             />
             <Route
+              path="/student/career"
+              element={
+                <ProtectedRoute allowedRole="student">
+                  <CareerMatch />
+                </ProtectedRoute>
+              }
+            />
+            <Route
               path="/student/careers"
               element={
                 <ProtectedRoute allowedRole="student">
