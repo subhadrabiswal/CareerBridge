@@ -12,6 +12,8 @@ export const COURSES = [
     keySubjects: { Maths: 0.45, Physics: 0.25, Chemistry: 0.15, English: 0.15 },
     track: 'QUANT',
     about: 'Build software, websites, and mobile apps for IT companies and startups.',
+    about_hi: 'आईटी कंपनियों और स्टार्टअप्स के लिए सॉफ्टवेयर, वेबसाइट और मोबाइल ऐप बनाना सीखें।',
+    about_or: 'ଆଇଟି କମ୍ପାନୀ ଏବଂ ଷ୍ଟାର୍ଟଅପ୍ ପାଇଁ ସଫ୍ଟୱେର୍, ୱେବସାଇଟ୍ ଓ ମୋବାଇଲ୍ ଆପ୍ ତିଆରି କରିବା ଶିଖନ୍ତୁ।',
     path: {
       early: 'Focus on Class 8–10 Maths and Science, and practise basic coding or logic puzzles.',
       late: 'Choose Physics, Chemistry, and Maths in Class 11–12 and prepare for JEE Main / OJEE.',
@@ -30,6 +32,8 @@ export const COURSES = [
     keySubjects: { Maths: 0.4, Physics: 0.35, Chemistry: 0.15, English: 0.1 },
     track: 'QUANT',
     about: 'Design roads, bridges, buildings, solar systems, and industrial machines.',
+    about_hi: 'सड़कें, पुल, इमारतें, सोलर सिस्टम और मशीनें डिजाइन करना सीखें।',
+    about_or: 'ରାସ୍ତା, ପୋଲ, କୋଠା, ସୋଲାର ସିଷ୍ଟମ୍ ଏବଂ ମେସିନ୍ ଡିଜାଇନ୍ କରିବା ଶିଖନ୍ତୁ।',
     path: {
       early: 'Build strong geometry and physics fundamentals in Class 8–10.',
       late: 'Take PCM in Class 11–12 and target JEE Main or OJEE B.Tech counselling.',
@@ -48,6 +52,8 @@ export const COURSES = [
     keySubjects: { Maths: 0.45, Physics: 0.35, English: 0.2 },
     track: 'QUANT',
     about: 'A 3-year practical engineering diploma you can join right after Class 10.',
+    about_hi: 'कक्षा 10 के ठीक बाद किया जाने वाला 3 साल का व्यावहारिक इंजीनियरिंग डिप्लोमा।',
+    about_or: 'ଦଶମ ଶ୍ରେଣୀ ପରେ କରିହେଉଥିବା ୩ ବର୍ଷିଆ ବ୍ୟବହାରିକ ଇଞ୍ଜିନିୟରିଂ ଡିପ୍ଲୋମା।',
     path: {
       early: 'Keep Class 10 Maths and Science strong and apply through DET Odisha.',
       late: 'Apply via DET Odisha Lateral Entry after Class 12 Science or ITI.',
@@ -65,6 +71,8 @@ export const COURSES = [
     keySubjects: { Maths: 0.5, English: 0.3, Science: 0.2 },
     track: 'QUANT',
     about: 'A 1-year job-ready computer and office software course with low fees.',
+    about_hi: 'कम फीस वाला 1 साल का कंप्यूटर और ऑफिस सॉफ्टवेयर कोर्स जो नौकरी के लिए तैयार करता है।',
+    about_or: 'କମ୍ ଫି’ରେ ୧ ବର୍ଷିଆ କମ୍ପ୍ୟୁଟର ଓ ଅଫିସ୍ ସଫ୍ଟୱେର୍ କୋର୍ସ ଯାହା ଚାକିରି ପାଇଁ ପ୍ରସ୍ତୁତ କରେ।',
     path: {
       early: 'Complete Class 10 and apply through SAMS Odisha ITI (SCVT) counselling.',
       late: 'Join a 1-year COPA or NIELIT IT certificate alongside or after Class 12.',
@@ -84,6 +92,8 @@ export const COURSES = [
     keySubjects: { Biology: 0.5, Chemistry: 0.25, Physics: 0.15, English: 0.1 },
     track: 'SCIENCE',
     about: 'Become a qualified doctor serving in government hospitals, PHCs, and clinics.',
+    about_hi: 'सरकारी अस्पतालों, स्वास्थ्य केंद्रों और क्लिनिक में सेवा देने वाले डॉक्टर बनें।',
+    about_or: 'ସରକାରୀ ଡାକ୍ତରଖାନା, ସ୍ୱାସ୍ଥ୍ୟ କେନ୍ଦ୍ର ଏବଂ କ୍ଲିନିକ୍‌ରେ ସେବା ଦେଉଥିବା ଡାକ୍ତର ହୁଅନ୍ତୁ।',
     path: {
       early: 'Score well in Class 8–10 Science and build curiosity about human biology.',
       late: 'Choose Physics, Chemistry, and Biology in Class 11–12 and prepare for NEET UG.',
@@ -101,6 +111,8 @@ export const COURSES = [
     keySubjects: { Biology: 0.4, Chemistry: 0.25, Physics: 0.15, English: 0.2 },
     track: 'SCIENCE',
     about: 'Train as a registered nurse for district hospitals, AIIMS, and community health.',
+    about_hi: 'जिला अस्पतालों, एम्स और सामुदायिक स्वास्थ्य के लिए पंजीकृत नर्स का प्रशिक्षण लें।',
+    about_or: 'ଜିଲ୍ଲା ଡାକ୍ତରଖାନା, ଏମ୍ସ ଏବଂ ଗୋଷ୍ଠୀ ସ୍ୱାସ୍ଥ୍ୟ ପାଇଁ ପଞ୍ଜୀକୃତ ନର୍ସ ତାଲିମ ନିଅନ୍ତୁ।',
     path: {
       early: 'Focus on Class 8–10 Science and clear English communication.',
       late: 'Take PCB in Class 11–12 and appear for Odisha State Nursing / NEET admissions.',
@@ -119,6 +131,8 @@ export const COURSES = [
     keySubjects: { Chemistry: 0.4, Maths: 0.25, Biology: 0.2, English: 0.15 },
     track: 'SCIENCE',
     about: 'Learn medicines, lab testing, and pharmacy management with less Biology pressure.',
+    about_hi: 'कम जीव विज्ञान के साथ दवाइयों, लैब जांच और मेडिकल स्टोर प्रबंधन की पढ़ाई करें।',
+    about_or: 'କମ୍ ଜୀବ ବିଜ୍ଞାନ ଚାପ ସହ ଔଷଧ, ଲ୍ୟାବ୍ ପରୀକ୍ଷା ଏବଂ ଫାର୍ମାସି ପରିଚାଳନା ଶିଖନ୍ତୁ।',
     path: {
       early: 'Build steady marks in Class 8–10 Science and Maths.',
       late: 'With PCM or PCB in Class 11–12, apply through OJEE for B.Pharm or D.Pharm.',
@@ -136,6 +150,8 @@ export const COURSES = [
     keySubjects: { Science: 0.4, English: 0.35, Maths: 0.25 },
     track: 'SCIENCE',
     about: 'Short practical training to work as a lab assistant or rural health worker.',
+    about_hi: 'लैब सहायक या ग्रामीण स्वास्थ्य कार्यकर्ता के रूप में काम करने का छोटा व्यावहारिक प्रशिक्षण।',
+    about_or: 'ଲ୍ୟାବ୍ ସହାୟକ କିମ୍ବା ଗ୍ରାମୀଣ ସ୍ୱାସ୍ଥ୍ୟ କର୍ମୀ ଭାବେ କାମ କରିବାକୁ ଛୋଟ ତାଲିମ।',
     path: {
       early: 'Finish Class 10 Science and look for state paramedical or ANM training centres.',
       late: 'Apply for DMLT / ANM / Health Worker courses after Class 12.',
@@ -155,6 +171,8 @@ export const COURSES = [
     keySubjects: { English: 0.35, Language: 0.35, 'Social Science': 0.3 },
     track: 'VERBAL',
     about: 'Become a trained government or private school teacher in Odisha.',
+    about_hi: 'ओडिशा के सरकारी या निजी स्कूलों में प्रशिक्षित शिक्षक बनें।',
+    about_or: 'ଓଡ଼ିଶାର ସରକାରୀ କିମ୍ବା ବେସରକାରୀ ସ୍କୁଲରେ ତାଲିମପ୍ରାପ୍ତ ଶିକ୍ଷକ ହୁଅନ୍ତୁ।',
     path: {
       early: 'Practise reading clearly in Odia, Hindi, and English and helping classmates.',
       late: 'Take any stream in Class 11–12 and appear for CUET / Odisha State B.Ed entrance.',
@@ -173,6 +191,8 @@ export const COURSES = [
     keySubjects: { Language: 0.4, English: 0.3, Maths: 0.3 },
     track: 'VERBAL',
     about: 'A 2-year diploma after Class 12 to teach Classes 1–8 in Odisha schools.',
+    about_hi: 'कक्षा 12 के बाद 2 साल का डिप्लोमा जिससे आप कक्षा 1–8 तक पढ़ा सकते हैं।',
+    about_or: 'ଦ୍ୱାଦଶ ଶ୍ରେଣୀ ପରେ ୨ ବର୍ଷିଆ ଡିପ୍ଲୋମା, ଯାହା ଦ୍ୱାରା ୧–୮ ଶ୍ରେଣୀ ପର୍ଯ୍ୟନ୍ତ ପଢ଼ାଇପାରିବେ।',
     path: {
       early: 'Build strong Class 8–10 basics across Language, Maths, and Social Science.',
       late: 'Score 50%+ in Class 12 and apply for Odisha D.El.Ed (CT) and OTET.',
@@ -190,6 +210,8 @@ export const COURSES = [
     keySubjects: { Language: 0.5, English: 0.3, 'Social Science': 0.2 },
     track: 'VERBAL',
     about: 'Short training to teach young children in playschools, balwadis, and NGOs.',
+    about_hi: 'प्लेस्कूल, बालवाड़ी और एनजीओ में छोटे बच्चों को पढ़ाने का छोटा प्रशिक्षण कोर्स।',
+    about_or: 'ପ୍ଲେସ୍କୁଲ୍, ବାଳବାଡ଼ି ଏବଂ ଏନଜିଓରେ ଛୋଟ ପିଲାଙ୍କୁ ପଢ଼ାଇବା ପାଇଁ ସ୍ୱଳ୍ପକାଳୀନ ତାଲିମ।',
     path: {
       early: 'Finish Class 10 and practise storytelling and child-friendly activities.',
       late: 'Join a 6–12 month ECCE certificate after Class 10 or 12.',
@@ -209,6 +231,8 @@ export const COURSES = [
     keySubjects: { 'Social Science': 0.25, History: 0.25, Maths: 0.25, English: 0.25 },
     track: 'VERBAL',
     about: 'Prepare for Odisha administrative, revenue, and secretariat officer roles.',
+    about_hi: 'ओडिशा प्रशासनिक, राजस्व और सचिवालय अधिकारी पदों की तैयारी करें।',
+    about_or: 'ଓଡ଼ିଶା ପ୍ରଶାସନିକ, ରାଜସ୍ୱ ଏବଂ ସଚିବାଳୟ ଅଧିକାରୀ ପଦବୀ ପାଇଁ ପ୍ରସ୍ତୁତ ହୁଅନ୍ତୁ।',
     path: {
       early: 'Read newspapers and master Class 8–10 History, Civics, and Geography.',
       late: 'Choose a degree via CUET and start daily GK + reasoning practice for OSSC CGL.',
@@ -227,6 +251,8 @@ export const COURSES = [
     keySubjects: { Maths: 0.35, English: 0.35, Language: 0.3 },
     track: 'VERBAL',
     about: 'State government clerical, Revenue Inspector, and district office jobs after Class 12.',
+    about_hi: 'कक्षा 12 के बाद राज्य सरकारी क्लर्क, राजस्व निरीक्षक और जिला कार्यालय की नौकरियां।',
+    about_or: 'ଦ୍ୱାଦଶ ଶ୍ରେଣୀ ପରେ ରାଜ୍ୟ ସରକାରୀ କିରାଣୀ, ଆର୍.ଆଇ. ଏବଂ ଜିଲ୍ଲା ଅଫିସ୍ ଚାକିରି।',
     path: {
       early: 'Strengthen Class 8–10 Maths, Odia grammar, and English basics.',
       late: 'Complete Class 12 in any stream and practise OSSC CHSL and OSSSC mock tests.',
@@ -245,6 +271,8 @@ export const COURSES = [
     keySubjects: { English: 0.45, Language: 0.35, Maths: 0.2 },
     track: 'VERBAL',
     about: 'Learn typing, online government forms, and digital services for rural centres.',
+    about_hi: 'ग्रामीण केंद्रों के लिए टाइपिंग, ऑनलाइन सरकारी फॉर्म और डिजिटल सेवाएं सीखें।',
+    about_or: 'ଗ୍ରାମୀଣ ସେବା କେନ୍ଦ୍ର ପାଇଁ ଟାଇପିଂ, ଅନଲାଇନ୍ ସରକାରୀ ଫର୍ମ ଏବଂ ଡିଜିଟାଲ୍ ସେବା ଶିଖନ୍ତୁ।',
     path: {
       early: 'Practise typing and digital literacy after Class 10.',
       late: 'Get a PGDCA / DEO certificate and apply for district data entry or CSC work.',
@@ -264,6 +292,8 @@ export const COURSES = [
     keySubjects: { Maths: 0.45, English: 0.3, 'Social Science': 0.25 },
     track: 'QUANT',
     about: 'Manage railway stations, tickets, and train operations across Indian Railways.',
+    about_hi: 'भारतीय रेलवे में स्टेशन प्रबंधन, टिकट और ट्रेन संचालन का काम संभालें।',
+    about_or: 'ଭାରତୀୟ ରେଳବାଇରେ ଷ୍ଟେସନ୍ ପରିଚାଳନା, ଟିକେଟ୍ ଏବଂ ଟ୍ରେନ୍ ଚଳାଚଳ କାମ ସମ୍ଭାଳନ୍ତୁ।',
     path: {
       early: 'Focus on Class 8–10 speed maths, percentages, and India GK.',
       late: 'Complete Class 12 or graduation and prepare for RRB NTPC CBT-1 & CBT-2.',
@@ -281,6 +311,8 @@ export const COURSES = [
     keySubjects: { Maths: 0.4, Physics: 0.35, English: 0.25 },
     track: 'QUANT',
     about: 'Operate trains or maintain railway engines and electrical signals.',
+    about_hi: 'ट्रेन चलाना या रेलवे इंजन और सिग्नल प्रणाली की देखभाल करना सीखें।',
+    about_or: 'ଟ୍ରେନ୍ ଚଳାଇବା କିମ୍ବା ରେଳ ଇଞ୍ଜିନ୍ ଓ ଇଲେକ୍ଟ୍ରିକାଲ୍ ସିଗନାଲ୍ ରକ୍ଷଣାବେକ୍ଷଣ କାମ କରନ୍ତୁ।',
     path: {
       early: 'Finish Class 10 with good Maths and Science, then join ITI or Polytechnic.',
       late: 'Take PCM in Class 12 or complete a Diploma/ITI to qualify for RRB ALP.',
@@ -299,6 +331,8 @@ export const COURSES = [
     keySubjects: { Maths: 0.5, Science: 0.5 },
     track: 'QUANT',
     about: 'Entry-level permanent Indian Railways technical and track support jobs after Class 10/ITI.',
+    about_hi: 'कक्षा 10 और आईटीआई के बाद भारतीय रेलवे में स्थायी तकनीकी और ट्रैक सहायक की नौकरी।',
+    about_or: 'ଦଶମ ଓ ଆଇଟିଆଇ ପରେ ଭାରତୀୟ ରେଳବାଇରେ ସ୍ଥାୟୀ ଟେକ୍ନିକାଲ୍ ଏବଂ ଟ୍ରାକ୍ ସହାୟକ ଚାକିରି।',
     path: {
       early: 'Complete Class 10 and enrol in an NCVT/SCVT ITI trade like Fitter or Electrician.',
       late: 'Combine ITI with daily basic Maths and Science practice for RRB Group D.',
@@ -319,6 +353,8 @@ export const COURSES = [
     keySubjects: { Maths: 0.3, Accountancy: 0.25, Economics: 0.2, English: 0.25 },
     track: 'QUANT',
     about: 'Work as an officer or clerk in public sector banks like SBI and UCO Bank.',
+    about_hi: 'एसबीआई और यूको बैंक जैसे सरकारी बैंकों में अधिकारी या क्लर्क के रूप में काम करें।',
+    about_or: 'ଏସବିଆଇ ଏବଂ ୟୁକୋ ବ୍ୟାଙ୍କ ଭଳି ସରକାରୀ ବ୍ୟାଙ୍କରେ ଅଫିସର୍ ବା କିରାଣୀ ଭାବେ କାମ କରନ୍ତୁ।',
     path: {
       early: 'Build fast mental calculation and strong English reading in Class 8–10.',
       late: 'Take Commerce (or any stream) in Class 11–12 and prepare for IBPS/SBI after degree.',
@@ -337,6 +373,8 @@ export const COURSES = [
     keySubjects: { Accountancy: 0.45, Maths: 0.3, Economics: 0.25 },
     track: 'QUANT',
     about: 'Specialize in business auditing, GST, and financial accounting.',
+    about_hi: 'व्यापार ऑडिटिंग, जीएसटी और वित्तीय लेखांकन (अकाउंटिंग) के विशेषज्ञ बनें।',
+    about_or: 'ବ୍ୟବସାୟ ଅଡିଟିଂ, ଜିଏସଟି ଏବଂ ଆର୍ଥିକ ହିସାବର ବିଶେଷଜ୍ଞ ହୁଅନ୍ତୁ।',
     path: {
       early: 'Practise ratio, percentage, and profit-loss problems in Class 8–10.',
       late: 'Take Commerce with Maths in Class 11–12 and register for CA Foundation.',
@@ -354,6 +392,8 @@ export const COURSES = [
     keySubjects: { Maths: 0.5, English: 0.3, Accountancy: 0.2 },
     track: 'QUANT',
     about: 'A short practical course for shop accounting, GST billing, and rural banking.',
+    about_hi: 'दुकान के हिसाब, जीएसटी बिलिंग और ग्रामीण बैंकिंग के लिए छोटा व्यावहारिक कोर्स।',
+    about_or: 'ଦୋକାନ ହିସାବ, ଜିଏସଟି ବିଲିଂ ଏବଂ ଗ୍ରାମୀଣ ବ୍ୟାଙ୍କିଙ୍ଗ୍ ପାଇଁ ଛୋଟ ବ୍ୟବହାରିକ କୋର୍ସ।',
     path: {
       early: 'Complete Class 10 Maths and learn basic computer spreadsheets.',
       late: 'Join a 3–6 month Tally Prime + GST certificate after Class 12.',
@@ -373,6 +413,8 @@ export const COURSES = [
     keySubjects: { Maths: 0.45, English: 0.3, 'Social Science': 0.25 },
     track: 'MIXED',
     about: 'Join the Indian Armed Forces as a commissioned officer after Class 12.',
+    about_hi: 'कक्षा 12 के बाद भारतीय थल, जल या वायु सेना में अधिकारी के रूप में शामिल हों।',
+    about_or: 'ଦ୍ୱାଦଶ ଶ୍ରେଣୀ ପରେ ଭାରତୀୟ ସ୍ଥଳ, ନୌ ବା ବାୟୁ ସେନାରେ ଅଫିସର୍ ଭାବେ ଯୋଗ ଦିଅନ୍ତୁ।',
     path: {
       early: 'Stay physically fit, join NCC/sports, and focus on Class 8–10 Maths and English.',
       late: 'Prepare for UPSC NDA written exam (Maths + General Ability) during Class 11–12.',
@@ -390,6 +432,8 @@ export const COURSES = [
     keySubjects: { English: 0.35, Language: 0.35, 'Social Science': 0.3 },
     track: 'MIXED',
     about: 'Lead local policing and citizen safety across Odisha police stations.',
+    about_hi: 'ओडिशा के पुलिस थानों में कानून व्यवस्था और नागरिकों की सुरक्षा का नेतृत्व करें।',
+    about_or: 'ଓଡ଼ିଶାର ଥାନାଗୁଡ଼ିକରେ ଆଇନ ଶୃଙ୍ଖଳା ଏବଂ ନାଗରିକ ସୁରକ୍ଷାର ନେତୃତ୍ୱ ନିଅନ୍ତୁ।',
     path: {
       early: 'Build discipline, running stamina, and strong Odia & English writing.',
       late: 'Complete graduation in any stream and prepare for Odisha Police SI written & physical.',
@@ -407,6 +451,8 @@ export const COURSES = [
     keySubjects: { Maths: 0.4, Science: 0.3, English: 0.3 },
     track: 'MIXED',
     about: 'Join the Army, Navy, Air Force, or State Police right after Class 10 or 12.',
+    about_hi: 'कक्षा 10 या 12 के बाद सीधे सेना या ओडिशा पुलिस बल में भर्ती की तैयारी करें।',
+    about_or: 'ଦଶମ ବା ଦ୍ୱାଦଶ ପରେ ସିଧାସଳଖ ସେନା କିମ୍ବା ଓଡ଼ିଶା ପୋଲିସ୍ ବାହିନୀରେ ଯୋଗ ଦିଅନ୍ତୁ।',
     path: {
       early: 'Focus on daily running, Class 10 Maths, Science, and General Knowledge.',
       late: 'Apply for Agniveer or Odisha Police Constable recruitment after Class 10/12.',
@@ -427,6 +473,8 @@ export const COURSES = [
     keySubjects: { Economics: 0.25, 'Business Studies': 0.25, Maths: 0.25, English: 0.25 },
     track: 'QUANT',
     about: 'Learn how to manage companies, sales teams, and growing startups.',
+    about_hi: 'कंपनियों, बिक्री टीम और नए व्यवसाय को सफलतापूर्वक चलाना सीखें।',
+    about_or: 'କମ୍ପାନୀ, ବିକ୍ରି ଦଳ ଏବଂ ନୂଆ ବ୍ୟବସାୟକୁ ସଫଳତାର ସହ ଚଳାଇବା ଶିଖନ୍ତୁ।',
     path: {
       early: 'Understand profit-loss, communication, and teamwork in Class 8–10.',
       late: 'Take Commerce or any stream in Class 11–12 and apply for BBA via CUET.',
@@ -444,6 +492,8 @@ export const COURSES = [
     keySubjects: { Maths: 0.4, English: 0.35, Economics: 0.25 },
     track: 'QUANT',
     about: 'Run retail stores, FPO cooperatives, and rural supply chains effectively.',
+    about_hi: 'रिटेल स्टोर, किसान उत्पादक समूह और ग्रामीण व्यापार श्रृंखला का प्रबंधन सीखें।',
+    about_or: 'ରିଟେଲ୍ ଦୋକାନ, କୃଷକ ସମବାୟ ଏବଂ ଗ୍ରାମୀଣ ବଜାର ପରିଚାଳନା ଶିଖନ୍ତୁ।',
     path: {
       early: 'Practise Class 8–10 commercial maths and clear speaking.',
       late: 'Join a 1–2 year business or retail management diploma after Class 12.',
@@ -461,6 +511,8 @@ export const COURSES = [
     keySubjects: { English: 0.45, Maths: 0.35, Language: 0.2 },
     track: 'QUANT',
     about: 'Sell local Odisha products online and manage small enterprise finances.',
+    about_hi: 'ओडिशा के स्थानीय उत्पादों को ऑनलाइन बेचना और छोटे व्यापार का हिसाब रखना सीखें।',
+    about_or: 'ଓଡ଼ିଶାର ସ୍ଥାନୀୟ ଉତ୍ପାଦକୁ ଅନଲାଇନ୍‌ରେ ବିକ୍ରି କରିବା ଓ ଛୋଟ ବ୍ୟବସାୟ ଚଳାଇବା ଶିଖନ୍ତୁ।',
     path: {
       early: 'Learn smartphone sales tools, pricing, and customer communication.',
       late: 'Complete a short PMKVY / MSME entrepreneurship certificate.',
@@ -480,6 +532,8 @@ export const COURSES = [
     keySubjects: { Biology: 0.35, Chemistry: 0.3, Physics: 0.2, Maths: 0.15 },
     track: 'SCIENCE',
     about: 'Study modern crop science, soil health, and irrigation at OUAT Bhubaneswar.',
+    about_hi: 'ओयूएटी भुवनेश्वर में आधुनिक फसल विज्ञान, मिट्टी की जांच और सिंचाई की पढ़ाई करें।',
+    about_or: 'ଓୟୁଏଟି ଭୁବନେଶ୍ୱରରେ ଆଧୁନିକ ଫସଲ ବିଜ୍ଞାନ, ମାଟି ସ୍ୱାସ୍ଥ୍ୟ ଏବଂ ଜଳସେଚନ ପଢ଼ନ୍ତୁ।',
     path: {
       early: 'Focus on Class 8–10 Science, plants, and local farming methods.',
       late: 'Choose PCB or PCM in Class 11–12 and appear for OUAT admission.',
@@ -498,6 +552,8 @@ export const COURSES = [
     keySubjects: { Biology: 0.5, Chemistry: 0.3, Physics: 0.2 },
     track: 'SCIENCE',
     about: 'Care for livestock, poultry, and coastal/inland fisheries in Odisha.',
+    about_hi: 'ओडिशा में पशु चिकित्सा, मुर्गी पालन और मछली पालन विज्ञान में करियर बनाएं।',
+    about_or: 'ଓଡ଼ିଶାରେ ପଶୁ ଚିକିତ୍ସା, କୁକୁଡ଼ା ପାଳନ ଏବଂ ମତ୍ସ୍ୟ ଚାଷ ବିଜ୍ଞାନରେ କ୍ୟାରିଅର୍ ଗଢ଼ନ୍ତୁ।',
     path: {
       early: 'Develop interest in animal care and Class 8–10 Biology topics.',
       late: 'Take PCB in Class 11–12 and apply via NEET / OUAT admission.',
@@ -516,6 +572,8 @@ export const COURSES = [
     keySubjects: { Biology: 0.35, Chemistry: 0.35, Maths: 0.3 },
     track: 'SCIENCE',
     about: 'A 2-year practical diploma in horticulture, seeds, and farm technology.',
+    about_hi: 'बागवानी, बीज और कृषि तकनीक में 2 साल का व्यावहारिक डिप्लोमा।',
+    about_or: 'ଉଦ୍ୟାନ କୃଷି, ବିହନ ଏବଂ କୃଷି ପ୍ରଯୁକ୍ତିରେ ୨ ବର୍ଷିଆ ବ୍ୟବହାରିକ ଡିପ୍ଲୋମା।',
     path: {
       early: 'Keep Class 10 Science strong to enter Science stream in Class 11.',
       late: 'Apply for OUAT Agro-Polytechnic centres across Odisha after Class 12.',
@@ -533,6 +591,8 @@ export const COURSES = [
     keySubjects: { Science: 0.5, Maths: 0.3, Language: 0.2 },
     track: 'SCIENCE',
     about: 'Hands-on training from Krishi Vigyan Kendras for modern profitable farming.',
+    about_hi: 'कृषि विज्ञान केंद्रों से आधुनिक और लाभदायक खेती का व्यावहारिक प्रशिक्षण।',
+    about_or: 'କୃଷି ବିଜ୍ଞାନ କେନ୍ଦ୍ରରୁ ଆଧୁନିକ ଓ ଲାଭଜନକ ଚାଷ ପାଇଁ ହାତେମାପେ ତାଲିମ।',
     path: {
       early: 'Join school eco-clubs and learn soil and water conservation basics.',
       late: 'Enrol in free KVK / Skill India agriculture certificates after Class 10 or 12.',
@@ -552,6 +612,8 @@ export const COURSES = [
     keySubjects: { English: 0.45, Language: 0.3, Maths: 0.25 },
     track: 'CREATIVE',
     about: 'Design textiles, digital graphics, and products at NIFT Bhubaneswar or NID.',
+    about_hi: 'निफ्ट भुवनेश्वर या एनआईडी में कपड़ा, ग्राफिक और उत्पाद डिजाइन सीखें।',
+    about_or: 'ନିଫ୍ଟ ଭୁବନେଶ୍ୱର କିମ୍ବା ଏନଆଇଡିରେ ବସ୍ତ୍ର, ଗ୍ରାଫିକ୍ ଏବଂ ପ୍ରଡକ୍ଟ ଡିଜାଇନ୍ ଶିଖନ୍ତୁ।',
     path: {
       early: 'Keep a daily sketchbook and observe local Odisha crafts like Pattachitra and Ikat.',
       late: 'Complete Class 12 in any stream and prepare a portfolio for NIFT/NID.',
@@ -570,6 +632,8 @@ export const COURSES = [
     keySubjects: { English: 0.4, Language: 0.4, 'Social Science': 0.2 },
     track: 'CREATIVE',
     about: 'Train in painting, sculpture, 2D/3D animation, and visual media.',
+    about_hi: 'चित्रकला, मूर्तिकला, 2डी/3डी एनीमेशन और दृश्य मीडिया का प्रशिक्षण लें।',
+    about_or: 'ଚିତ୍ରକଳା, ମୂର୍ତ୍ତିକଳା, 2D/3D ଆନିମେସନ୍ ଏବଂ ଦୃଶ୍ୟ ମାଧ୍ୟମରେ ତାଲିମ ନିଅନ୍ତୁ।',
     path: {
       early: 'Participate in drawing competitions and build a small folder of artworks.',
       late: 'Apply after Class 12 to B.K. College of Art & Crafts (Bhubaneswar) or CUET Fine Arts.',
@@ -587,6 +651,8 @@ export const COURSES = [
     keySubjects: { English: 0.5, Language: 0.5 },
     track: 'CREATIVE',
     about: 'Practical creative skills for local media studios, printing, and craft businesses.',
+    about_hi: 'स्थानीय मीडिया स्टूडियो, प्रिंटिंग और हस्तकला व्यवसाय के लिए व्यावहारिक रचनात्मक कौशल।',
+    about_or: 'ସ୍ଥାନୀୟ ମିଡିଆ ଷ୍ଟୁଡିଓ, ପ୍ରିଣ୍ଟିଂ ଏବଂ ହସ୍ତଶିଳ୍ପ ବ୍ୟବସାୟ ପାଇଁ ବ୍ୟବହାରିକ କଳା ଦକ୍ଷତା।',
     path: {
       early: 'Practise poster making, photography, or handloom design at home.',
       late: 'Take a 6-month graphic/video or craft design certificate after Class 10 or 12.',
@@ -606,6 +672,8 @@ export const COURSES = [
     keySubjects: { English: 0.35, 'Political Science': 0.25, History: 0.2, 'Social Science': 0.2 },
     track: 'VERBAL',
     about: 'Study law directly after Class 12 to become an advocate, judge, or legal advisor.',
+    about_hi: 'कक्षा 12 के तुरंत बाद कानून की पढ़ाई कर वकील, जज या कानूनी सलाहकार बनें।',
+    about_or: 'ଦ୍ୱାଦଶ ପରେ ସିଧାସଳଖ ଆଇନ ପଢ଼ି ଓକିଲ, ବିଚାରପତି କିମ୍ବା ଆଇନ ପରାମର୍ଶଦାତା ହୁଅନ୍ତୁ।',
     path: {
       early: 'Read stories and news, and practise clear speaking in Class 8–10 Social Science.',
       late: 'Choose any stream in Class 11–12 and prepare for CLAT or university law entrances.',
@@ -624,6 +692,8 @@ export const COURSES = [
     keySubjects: { English: 0.4, Language: 0.3, 'Social Science': 0.3 },
     track: 'VERBAL',
     about: 'Enter the legal profession or social welfare services after graduation.',
+    about_hi: 'स्नातक के बाद वकालत या समाज कल्याण सेवाओं में प्रवेश करें।',
+    about_or: 'ସ୍ନାତକ ପରେ ଆଇନ ପେସା କିମ୍ବା ସାମାଜିକ କଲ୍ୟାଣ ସେବାରେ ଯୋଗ ଦିଅନ୍ତୁ।',
     path: {
       early: 'Develop strong reading habits in Odia, Hindi, and English.',
       late: 'Complete a BA/B.Com/B.Sc degree first, then take the Odisha / CUET LLB entrance.',
@@ -641,6 +711,8 @@ export const COURSES = [
     keySubjects: { Language: 0.45, English: 0.35, 'Social Science': 0.2 },
     track: 'VERBAL',
     about: 'Assist rural families with legal aid forms, RTI applications, and citizen rights.',
+    about_hi: 'ग्रामीण परिवारों को कानूनी सहायता फॉर्म, आरटीआई और नागरिक अधिकारों में मदद करें।',
+    about_or: 'ଗ୍ରାମୀଣ ପରିବାରକୁ ଆଇନ ସହାୟତା ଫର୍ମ, ଆରଟିଆଇ ଏବଂ ନାଗରିକ ଅଧିକାରରେ ସାହାଯ୍ୟ କରନ୍ତୁ।',
     path: {
       early: 'Learn how local Gram Panchayat and block offices serve citizens.',
       late: 'Join a paralegal volunteer or NGO community law certificate after Class 10/12.',
@@ -660,6 +732,8 @@ export const COURSES = [
     keySubjects: { Maths: 0.4, Science: 0.35, English: 0.25 },
     track: 'MIXED',
     about: 'A 3-year practical degree combining workshop training with industry jobs.',
+    about_hi: 'वर्कशॉप प्रशिक्षण और उद्योग की नौकरी को जोड़ने वाली 3 साल की व्यावहारिक डिग्री।',
+    about_or: 'କର୍ମଶାଳା ତାଲିମ ଏବଂ ଶିଳ୍ପ ଚାକିରିକୁ ଯୋଡ଼ୁଥିବା ୩ ବର୍ଷିଆ ବ୍ୟବହାରିକ ଡିଗ୍ରୀ।',
     path: {
       early: 'Keep Class 8–10 Maths and Science steady and enjoy hands-on labs.',
       late: 'Join a B.Voc programme after Class 12 or ITI through state/CUET admissions.',
@@ -677,6 +751,8 @@ export const COURSES = [
     keySubjects: { Maths: 0.45, Science: 0.35, English: 0.2 },
     track: 'MIXED',
     about: 'Become a junior technician or supervisor in power plants, solar, and auto service.',
+    about_hi: 'बिजली संयंत्र, सोलर और ऑटोमोबाइल सेवा में जूनियर तकनीशियन या सुपरवाइज़र बनें।',
+    about_or: 'ବିଦ୍ୟୁତ୍ କେନ୍ଦ୍ର, ସୋଲାର ଏବଂ ଅଟୋମୋବାଇଲ୍ ସେବାରେ ଜୁନିଅର୍ ଟେକ୍ନିସିଆନ୍ ହୁଅନ୍ତୁ।',
     path: {
       early: 'Pass Class 10 with Maths and Science and apply for Polytechnic (DET Odisha).',
       late: 'Enter via DET Odisha Lateral Entry after Class 12 or ITI.',
@@ -694,6 +770,8 @@ export const COURSES = [
     keySubjects: { Maths: 0.5, Science: 0.5 },
     track: 'MIXED',
     about: 'High-demand 2-year ITI trade for railways, electricity boards, and self-employment.',
+    about_hi: 'रेलवे, बिजली बोर्ड और स्वरोजगार के लिए अधिक मांग वाला 2 साल का आईटीआई ट्रेड।',
+    about_or: 'ରେଳବାଇ, ବିଦ୍ୟୁତ୍ ବିଭାଗ ଏବଂ ସ୍ୱରୋଜଗାର ପାଇଁ ଅଧିକ ଚାହିଦା ଥିବା ୨ ବର୍ଷିଆ ଆଇଟିଆଇ ଟ୍ରେଡ୍।',
     path: {
       early: 'Complete Class 10 and apply online on SAMS Odisha for Government ITI seats.',
       late: 'Join ITI Electrician/Fitter or apprenticeship right after Class 10 or 12.',
@@ -711,6 +789,8 @@ export const COURSES = [
     keySubjects: { Maths: 0.45, Science: 0.35, Language: 0.2 },
     track: 'MIXED',
     about: 'A 1-year trade ideal for Class 8/10 students seeking fast local employment.',
+    about_hi: 'कक्षा 8/10 के बाद जल्दी स्थानीय रोजगार पाने के लिए 1 साल का उपयोगी ट्रेड।',
+    about_or: 'ଅଷ୍ଟମ/ଦଶମ ପରେ ଶୀଘ୍ର ସ୍ଥାନୀୟ ରୋଜଗାର ପାଇବା ପାଇଁ ୧ ବର୍ଷିଆ ଉପଯୋଗୀ ଟ୍ରେଡ୍।',
     path: {
       early: 'Pass Class 8 or 10 and apply to your nearest district ITI or Skill India centre.',
       late: 'Finish a 1-year Welder or Solar PV installer course with industry apprenticeship.',
@@ -726,8 +806,8 @@ export const COURSES = [
 
 
 /*
-  FILE: Catalog of 40 realistic Odisha and India courses across all 12 career areas.
-  CONTAINS: COURSES array with area, level (degree/diploma/skill), stream rules, subject weights, track, early/late paths, and indicative exams.
+  FILE: Catalog of 40 realistic Odisha and India courses across all 12 career areas with English, Hindi, and Odia descriptions.
+  CONTAINS: COURSES array with area, level (degree/diploma/skill), stream rules, subject weights, track, early/late paths, indicative exams, about_hi, and about_or.
   IMPORTS FROM: None.
-  USED BY: src/utils/recommender.js, src/pages/student/CareerMatch.jsx, src/pages/student/Roadmap.jsx.
+  USED BY: src/utils/recommender.js, src/pages/student/CareerMatch.jsx, src/pages/student/Roadmap.jsx, src/pages/student/Dashboard.jsx, src/pages/student/FindTutor.jsx.
 */

@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowRight, Compass, Languages, Map } from 'lucide-react'
 import BackButton from '../../components/BackButton'
 import CourseIcon from '../../components/CourseIcon'
+import SpeakButton from '../../components/SpeakButton'
 import { useAuth } from '../../context/AuthContext'
 import { COURSES } from '../../data/courses'
 import { useLanguage } from '../../i18n/translations'
@@ -63,6 +64,19 @@ export default function Roadmap() {
 
   const sortedSubjects = Object.entries(course.keySubjects || {}).sort((a, b) => b[1] - a[1])
 
+  const subjectsSpeech = sortedSubjects
+    .map(([subj]) => (subj === 'Language' ? t('subjLanguageOdiaHindi') : tSubject(subj)))
+    .join(', ')
+
+  const examsSpeech = course.exams
+    .map(
+      (ex) =>
+        `${ex.name}: ${ex.subjects
+          .map((s) => (s === 'Language' ? t('subjLanguageOdiaHindi') : tSubject(s)))
+          .join(', ')}`
+    )
+    .join('. ')
+
   return (
     <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
       <div>
@@ -114,19 +128,25 @@ export default function Roadmap() {
         ) : (
           <div className="mt-6 space-y-6">
             {/* 1. Right now */}
-            <div className="rounded-xl border border-teal-200 bg-teal-50/70 p-4">
-              <p className="inline-flex items-center gap-2 text-base font-bold text-teal-900">
-                <Compass className="h-5 w-5" strokeWidth={1.75} />
-                <span>
-                  {t('rightNowLabel')} ({t('classOption', { cls: classLevel })})
-                </span>
-              </p>
-              <p className="mt-1.5 text-base text-slate-800">{rightNowText}</p>
+            <div className="flex items-start justify-between gap-3 rounded-xl border border-teal-200 bg-teal-50/70 p-4">
+              <div>
+                <p className="inline-flex items-center gap-2 text-base font-bold text-teal-900">
+                  <Compass className="h-5 w-5" strokeWidth={1.75} />
+                  <span>
+                    {t('rightNowLabel')} ({t('classOption', { cls: classLevel })})
+                  </span>
+                </p>
+                <p className="mt-1.5 text-base text-slate-800">{rightNowText}</p>
+              </div>
+              <SpeakButton text={`${t('rightNowLabel')}. ${rightNowText}`} />
             </div>
 
             {/* 2. Subjects to focus */}
             <div>
-              <h2 className="text-lg font-bold text-slate-900">{t('subjectsToFocus')}</h2>
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="text-lg font-bold text-slate-900">{t('subjectsToFocus')}</h2>
+                <SpeakButton text={`${t('subjectsToFocus')}. ${subjectsSpeech}`} />
+              </div>
               <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
                 {sortedSubjects.map(([subject, weight], idx) => (
                   <div
@@ -154,7 +174,10 @@ export default function Roadmap() {
 
             {/* 3. Exams to prepare */}
             <div>
-              <h2 className="text-lg font-bold text-slate-900">{t('examsToPrepare')}</h2>
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="text-lg font-bold text-slate-900">{t('examsToPrepare')}</h2>
+                <SpeakButton text={`${t('examsToPrepare')}. ${examsSpeech}`} />
+              </div>
               <div className="mt-3 space-y-3">
                 {course.exams.map((exam, idx) => {
                   const key = `exam-${course.id}-${exam.name}`
@@ -219,6 +242,6 @@ export default function Roadmap() {
 /*
   FILE: Exam and preparation roadmap page tailored to the chosen course and student class level.
   CONTAINS: Roadmap component showing Right now path (early/late), Subjects to focus sorted by weight, and Exams to prepare checklist.
-  IMPORTS FROM: react, react-router-dom, lucide-react, ../../components/BackButton, ../../components/CourseIcon, ../../context/AuthContext, ../../data/courses, ../../i18n/translations, ../../services/api.
+  IMPORTS FROM: react, react-router-dom, lucide-react, ../../components/BackButton, ../../components/CourseIcon, ../../components/SpeakButton, ../../context/AuthContext, ../../data/courses, ../../i18n/translations, ../../services/api.
   USED BY: src/App.jsx.
 */

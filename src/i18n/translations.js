@@ -279,6 +279,9 @@ export const translations = {
     subjHistory: 'History',
     subjPoliticalScience: 'Political Science',
     subjGeography: 'Geography',
+    readAloud: 'Read aloud',
+    stopReading: 'Stop reading',
+    voiceNotAvailable: 'Read aloud voice is not available on this device for the selected language.',
 
     // Aptitude Test
     bhashiniNote: 'Full Odia/Hindi content via Bhashini API planned',
@@ -652,6 +655,9 @@ export const translations = {
     subjHistory: 'इतिहास',
     subjPoliticalScience: 'राजनीति विज्ञान',
     subjGeography: 'भूगोल',
+    readAloud: 'सुनें (Read aloud)',
+    stopReading: 'रोकें (Stop reading)',
+    voiceNotAvailable: 'इस डिवाइस पर चुनी गई भाषा की आवाज़ उपलब्ध नहीं है।',
 
     // Aptitude Test
     bhashiniNote: 'भाषिनी API द्वारा पूर्ण ओड़िया/हिंदी सामग्री की योजना है',
@@ -1024,6 +1030,9 @@ export const translations = {
     subjHistory: 'ଇତିହାସ',
     subjPoliticalScience: 'ରାଜନୀତି ବିଜ୍ଞାନ',
     subjGeography: 'ଭୂଗୋଳ',
+    readAloud: 'ଶୁଣନ୍ତୁ (Read aloud)',
+    stopReading: 'ବନ୍ଦ କରନ୍ତୁ (Stop reading)',
+    voiceNotAvailable: 'ଏହି ଡିଭାଇସ୍‌ରେ ବାଛିଥିବା ଭାଷାର ଭଏସ୍ ଉପଲବ୍ଧ ନାହିଁ।',
 
     // Aptitude Test
     bhashiniNote: 'ଭାଷିଣୀ API ମାଧ୍ୟମରେ ସମ୍ପୂର୍ଣ୍ଣ ଓଡ଼ିଆ/ହିନ୍ଦୀ ବିଷୟବସ୍ତୁ ଯୋଜନାଧୀନ',

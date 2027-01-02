@@ -22,6 +22,7 @@ import {
   Wrench,
 } from 'lucide-react'
 import BackButton from '../../components/BackButton'
+import SpeakButton from '../../components/SpeakButton'
 import { useAuth } from '../../context/AuthContext'
 import { CAREER_AREAS, TRACKS, pickSkillQuestions } from '../../data/aptitude'
 import { INTEREST_QUESTIONS } from '../../data/questions'
@@ -499,12 +500,23 @@ export default function AptitudeTest() {
                   const AreaIcon = AREA_ICONS[area.icon] || Cpu
                   const idx = interestAreas.indexOf(area.id)
                   const isSelected = idx !== -1
+                  const areaTitle =
+                    t(`area_${area.id}_name`) !== `area_${area.id}_name`
+                      ? t(`area_${area.id}_name`)
+                      : area.name
                   return (
-                    <button
+                    <div
                       key={area.id}
-                      type="button"
+                      role="button"
+                      tabIndex={0}
                       onClick={() => toggleArea(area.id)}
-                      className={`flex flex-col justify-between rounded-2xl border-2 p-4 text-left transition ${
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault()
+                          toggleArea(area.id)
+                        }
+                      }}
+                      className={`flex cursor-pointer flex-col justify-between rounded-2xl border-2 p-4 text-left transition ${
                         isSelected
                           ? 'border-teal-700 bg-teal-50/70'
                           : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'
@@ -514,22 +526,21 @@ export default function AptitudeTest() {
                         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
                           <AreaIcon className="h-6 w-6" strokeWidth={1.75} />
                         </div>
-                        {isSelected && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-teal-700 px-2.5 py-0.5 text-xs font-bold text-white">
-                            <Check className="h-3.5 w-3.5" strokeWidth={2} />
-                            <span>{idx === 0 ? t('primaryTag') : t('secondaryTag')}</span>
-                          </span>
-                        )}
+                        <div className="flex items-center gap-2">
+                          {isSelected && (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-teal-700 px-2.5 py-0.5 text-xs font-bold text-white">
+                              <Check className="h-3.5 w-3.5" strokeWidth={2} />
+                              <span>{idx === 0 ? t('primaryTag') : t('secondaryTag')}</span>
+                            </span>
+                          )}
+                          <SpeakButton text={`${areaTitle}. ${area.examples}`} />
+                        </div>
                       </div>
                       <div className="mt-3">
-                        <h3 className="text-base font-bold text-slate-900">
-                          {t(`area_${area.id}_name`) !== `area_${area.id}_name`
-                            ? t(`area_${area.id}_name`)
-                            : area.name}
-                        </h3>
+                        <h3 className="text-base font-bold text-slate-900">{areaTitle}</h3>
                         <p className="mt-1 text-sm text-slate-600">{area.examples}</p>
                       </div>
-                    </button>
+                    </div>
                   )
                 })}
               </div>
@@ -651,13 +662,23 @@ export default function AptitudeTest() {
               />
             </div>
 
-            <p className="mt-5 inline-block rounded-full bg-teal-50 px-3 py-1 text-sm font-bold text-teal-800">
-              {skillQuestions[skillIndex].topic}
-            </p>
+            <div className="mt-4 flex items-start justify-between gap-3">
+              <div>
+                <p className="inline-block rounded-full bg-teal-50 px-3 py-1 text-sm font-bold text-teal-800">
+                  {skillQuestions[skillIndex].topic}
+                </p>
 
-            <h1 className="mt-3 text-xl font-bold leading-snug text-slate-900 sm:text-2xl">
-              {skillQuestions[skillIndex].question}
-            </h1>
+                <h1 className="mt-3 text-xl font-bold leading-snug text-slate-900 sm:text-2xl">
+                  {skillQuestions[skillIndex].question}
+                </h1>
+              </div>
+
+              <SpeakButton
+                text={`${skillQuestions[skillIndex].question}. ${skillQuestions[skillIndex].options
+                  .map((opt, idx) => `${String.fromCharCode(65 + idx)}: ${opt}`)
+                  .join('. ')}`}
+              />
+            </div>
 
             <div className="mt-6 space-y-3">
               {skillQuestions[skillIndex].options.map((opt, idx) => {
@@ -735,6 +756,6 @@ export default function AptitudeTest() {
 /*
   FILE: 3-step student guidance wizard replacing the old 20-question test (Class & Interest, Marks, Tailored Skill Check).
   CONTAINS: AptitudeTest component with sessionStorage draft sync, 12 career area cards, 5-question interest quiz, marks form, and 10-question skill check.
-  IMPORTS FROM: react, react-router-dom, lucide-react, ../../components/BackButton, ../../context/AuthContext, ../../data/aptitude, ../../data/questions, ../../i18n/translations, ../../services/api, ../../utils/recommender.
+  IMPORTS FROM: react, react-router-dom, lucide-react, ../../components/BackButton, ../../components/SpeakButton, ../../context/AuthContext, ../../data/aptitude, ../../data/questions, ../../i18n/translations, ../../services/api, ../../utils/recommender.
   USED BY: src/App.jsx.
 */

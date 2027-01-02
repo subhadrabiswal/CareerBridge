@@ -118,6 +118,8 @@ function buildMatchDetails(course, result, computed, allCourses) {
         name: sameAreaAlt.name,
         level: sameAreaAlt.level,
         about: sameAreaAlt.about,
+        about_hi: sameAreaAlt.about_hi,
+        about_or: sameAreaAlt.about_or,
       }
     }
   }

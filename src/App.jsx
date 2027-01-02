@@ -1,9 +1,11 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { useEffect } from 'react'
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Footer from './components/Footer'
 import Navbar from './components/Navbar'
 import ProtectedRoute from './components/ProtectedRoute'
 import { AuthProvider } from './context/AuthContext'
 import { LanguageProvider, useLanguage } from './i18n/translations'
+import { stop as stopSpeaking } from './utils/speak'
 import Landing from './pages/Landing'
 import Login from './pages/Login'
 import Register from './pages/Register'
@@ -19,8 +21,13 @@ import Roadmap from './pages/student/Roadmap'
 import AptitudeTest from './pages/student/Test'
 import TutorDashboard from './pages/tutor/Dashboard'
 
-function AppShell() {
+function AppShellContent() {
   const { lang } = useLanguage()
+  const location = useLocation()
+
+  useEffect(() => {
+    stopSpeaking()
+  }, [location.pathname, lang])
 
   const fontStyle =
     lang === 'hi'
@@ -30,8 +37,7 @@ function AppShell() {
       : undefined
 
   return (
-    <BrowserRouter>
-      <div className="flex min-h-screen flex-col" style={fontStyle}>
+    <div className="flex min-h-screen flex-col" style={fontStyle}>
         <Navbar />
         <main className="flex-1">
           <Routes>
@@ -146,6 +152,13 @@ function AppShell() {
         </main>
         <Footer />
       </div>
+  )
+}
+
+function AppShell() {
+  return (
+    <BrowserRouter>
+      <AppShellContent />
     </BrowserRouter>
   )
 }
@@ -167,6 +180,6 @@ export default function App() {
 /*
   FILE: Main router and layout shell for the Career Bridge app.
   CONTAINS: AppShell with BrowserRouter, public and role-protected Routes, and App wrapping LanguageProvider and AuthProvider.
-  IMPORTS FROM: react-router-dom, ./components/Footer, ./components/Navbar, ./components/ProtectedRoute, ./context/AuthContext, ./i18n/translations, ./pages/Landing, ./pages/Login, ./pages/Register, ./pages/admin/Dashboard, ./pages/admin/TutorApproval, ./pages/admin/Users, ./pages/student/CareerMatch, ./pages/student/Dashboard, ./pages/student/FindTutor, ./pages/student/MyRequests, ./pages/student/Result, ./pages/student/Roadmap, ./pages/student/Test, ./pages/tutor/Dashboard.
+  IMPORTS FROM: react, react-router-dom, ./components/Footer, ./components/Navbar, ./components/ProtectedRoute, ./context/AuthContext, ./i18n/translations, ./utils/speak, ./pages/Landing, ./pages/Login, ./pages/Register, ./pages/admin/Dashboard, ./pages/admin/TutorApproval, ./pages/admin/Users, ./pages/student/CareerMatch, ./pages/student/Dashboard, ./pages/student/FindTutor, ./pages/student/MyRequests, ./pages/student/Result, ./pages/student/Roadmap, ./pages/student/Test, ./pages/tutor/Dashboard.
   USED BY: src/main.jsx.
 */
