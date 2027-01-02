@@ -2,11 +2,16 @@ import { Link } from 'react-router-dom'
 import {
   ArrowRight,
   ClipboardList,
+  Compass,
+  FileSpreadsheet,
   GraduationCap,
   LogIn,
   Map,
+  Sparkles,
   Target,
+  UserPlus,
 } from 'lucide-react'
+import SpeakButton from '../components/SpeakButton'
 import { useAuth } from '../context/AuthContext'
 import { useLanguage } from '../i18n/translations'
 
@@ -24,6 +29,18 @@ export default function Landing() {
     { Icon: Map, title: t('step3Title'), desc: t('step3Desc') },
     { Icon: GraduationCap, title: t('step4Title'), desc: t('step4Desc') },
   ]
+
+  const howToSteps = [
+    { Icon: UserPlus, title: t('guideStep1Title'), text: t('guideStep1Text') },
+    { Icon: Compass, title: t('guideStep2Title'), text: t('guideStep2Text') },
+    { Icon: FileSpreadsheet, title: t('guideStep3Title'), text: t('guideStep3Text') },
+    { Icon: Sparkles, title: t('guideStep4Title'), text: t('guideStep4Text') },
+    { Icon: GraduationCap, title: t('guideStep5Title'), text: t('guideStep5Text') },
+  ]
+
+  const guideSpeechText = `${t('howToUseTitle')}. ${t('howToUseSubtitle')} ${howToSteps
+    .map((s) => `${s.title}. ${s.text}`)
+    .join(' ')}`
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
@@ -91,6 +108,34 @@ export default function Landing() {
           ))}
         </div>
       </section>
+
+      {/* Student guide section directly below the 4 feature cards and above the footer */}
+      <section className="mt-12 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-4">
+          <div>
+            <h2 className="text-2xl font-bold text-slate-900">{t('howToUseTitle')}</h2>
+            <p className="mt-1 text-base text-slate-600">{t('howToUseSubtitle')}</p>
+          </div>
+          <SpeakButton text={guideSpeechText} />
+        </div>
+
+        <div className="mt-6 space-y-4">
+          {howToSteps.map(({ Icon, title, text }) => (
+            <div
+              key={title}
+              className="flex items-start gap-4 rounded-xl border border-slate-200 bg-slate-50/70 p-4"
+            >
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+                <Icon className="h-6 w-6" strokeWidth={1.75} />
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-slate-900">{title}</h3>
+                <p className="mt-1 text-base text-slate-700">{text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   )
 }
@@ -100,8 +145,8 @@ export default function Landing() {
 
 
 /*
-  FILE: Public home landing page introducing Career Bridge and the 4-step student journey.
-  CONTAINS: Landing component with hero section, Register/Login buttons, and 4 journey step cards.
-  IMPORTS FROM: react-router-dom, lucide-react, ../context/AuthContext, ../i18n/translations.
+  FILE: Public home landing page introducing Career Bridge, the 4-step journey, and a student how-to-use guide.
+  CONTAINS: Landing component with hero section, Register/Login buttons, 4 journey cards, and How to use Career Bridge guide with SpeakButton.
+  IMPORTS FROM: react-router-dom, lucide-react, ../components/SpeakButton, ../context/AuthContext, ../i18n/translations.
   USED BY: src/App.jsx.
 */

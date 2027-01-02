@@ -106,6 +106,7 @@ export default function AptitudeTest() {
       stream: Number(defaultClass) >= 11 ? 'Science' : '',
       interestAreas: [],
       marks: {},
+      marksSource: 'last_year',
       skillQuestions: [],
       skillIndex: 0,
       skillAnswers: {},
@@ -133,6 +134,7 @@ export default function AptitudeTest() {
     stream,
     interestAreas,
     marks,
+    marksSource,
     skillQuestions,
     skillIndex,
     skillAnswers,
@@ -222,6 +224,24 @@ export default function AptitudeTest() {
     updateDraft({
       step: 'C',
       marks: cleanMarks,
+      marksSource: marksSource || 'last_year',
+      skillQuestions: picked,
+      skillIndex: 0,
+      skillAnswers: {},
+    })
+  }
+
+  function handleSkipMarks() {
+    const picked = pickSkillQuestions({
+      primaryAreaId: interestAreas[0],
+      secondaryAreaId: interestAreas[1],
+      classLevel,
+    })
+
+    updateDraft({
+      step: 'C',
+      marks: {},
+      marksSource: null,
       skillQuestions: picked,
       skillIndex: 0,
       skillAnswers: {},
@@ -305,6 +325,7 @@ export default function AptitudeTest() {
       classLevel: Number(classLevel),
       stream: Number(classLevel) >= 11 ? stream : null,
       marks,
+      marksSource: Object.keys(marks || {}).length > 0 ? marksSource || 'last_year' : null,
       interestAreas,
       track: primaryArea?.track || TRACKS.QUANT,
       secondaryTrack: secondaryArea?.track || null,
@@ -430,6 +451,7 @@ export default function AptitudeTest() {
                   {t('pickInterestsHeading')}
                 </h1>
                 <p className="mt-0.5 text-sm text-slate-600">{t('pickInterestsHint')}</p>
+                <p className="mt-1 text-sm font-medium text-teal-800">{t('stepAHelpTip')}</p>
               </div>
               <button
                 type="button"
@@ -572,9 +594,46 @@ export default function AptitudeTest() {
           <div>
             <h1 className="text-xl font-bold text-slate-900 sm:text-2xl">{t('marksHeading')}</h1>
             <p className="mt-1 text-base text-slate-600">{t('marksIntro')}</p>
+            <div className="mt-3 rounded-xl border border-teal-200 bg-teal-50/70 p-3.5 text-sm font-medium text-teal-950">
+              {t('marksExampleHelp')}
+            </div>
             <p className="mt-2 inline-block rounded-lg bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
               {t('marksheetComingSoon')}
             </p>
+          </div>
+
+          <div>
+            <p className="mb-2 text-base font-semibold text-slate-800">
+              {t('marksSourceQuestion')}
+            </p>
+            <div className="grid gap-2.5 sm:grid-cols-2">
+              {[
+                { id: 'last_year', label: t('marksSourceLastYear') },
+                { id: 'this_year', label: t('marksSourceThisYear') },
+              ].map((opt) => {
+                const selected = (marksSource || 'last_year') === opt.id
+                return (
+                  <label
+                    key={opt.id}
+                    className={`flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-xl border-2 px-4 py-2.5 text-sm font-bold transition ${
+                      selected
+                        ? 'border-teal-700 bg-teal-50 text-teal-900'
+                        : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="marksSource"
+                      value={opt.id}
+                      checked={selected}
+                      onChange={() => updateDraft({ marksSource: opt.id })}
+                      className="h-4 w-4 text-teal-700"
+                    />
+                    <span>{opt.label}</span>
+                  </label>
+                )
+              })}
+            </div>
           </div>
 
           <p className="text-sm font-medium text-teal-800">{t('marksOptionalHint')}</p>
@@ -617,14 +676,23 @@ export default function AptitudeTest() {
               <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
               <span>{t('backBtn')}</span>
             </button>
-            <button
-              type="button"
-              onClick={handleStepBContinue}
-              className="inline-flex min-h-[50px] flex-1 items-center justify-center gap-2 rounded-xl bg-teal-700 px-6 py-3 text-base font-bold text-white hover:bg-teal-800 sm:flex-initial"
-            >
-              <span>{t('continueToSkillCheck')}</span>
-              <ArrowRight className="h-5 w-5" strokeWidth={1.75} />
-            </button>
+            <div className="flex flex-1 flex-wrap justify-end gap-2.5 sm:flex-initial">
+              <button
+                type="button"
+                onClick={handleSkipMarks}
+                className="inline-flex min-h-[50px] items-center justify-center rounded-xl border-2 border-slate-300 bg-white px-5 py-3 text-base font-bold text-slate-700 hover:bg-slate-50"
+              >
+                {t('skipForNowBtn')}
+              </button>
+              <button
+                type="button"
+                onClick={handleStepBContinue}
+                className="inline-flex min-h-[50px] flex-1 items-center justify-center gap-2 rounded-xl bg-teal-700 px-6 py-3 text-base font-bold text-white hover:bg-teal-800 sm:flex-initial"
+              >
+                <span>{t('continueToSkillCheck')}</span>
+                <ArrowRight className="h-5 w-5" strokeWidth={1.75} />
+              </button>
+            </div>
           </div>
         </div>
       )}
@@ -633,7 +701,8 @@ export default function AptitudeTest() {
       {step === 'C' && skillQuestions.length > 0 && (
         <div className="space-y-4">
           <div className="rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-900">
-            {t('skillCheckBanner')}
+            <p className="font-bold">{t('skillCheckBanner')}</p>
+            <p className="mt-0.5 text-teal-800">{t('skillCheckHelpTip')}</p>
           </div>
 
           {lang !== 'en' && (

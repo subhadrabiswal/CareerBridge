@@ -84,12 +84,21 @@ export default function Result() {
     classLevel,
     stream,
     marks = {},
+    marksSource = null,
     interestAreas = [],
     track,
     aptitudeBand = 'Developing',
     topicStats = {},
     creativeTraits = [],
   } = result.details
+
+  const hasMarks = Object.keys(marks).length > 0
+  const marksSourceText =
+    marksSource === 'this_year'
+      ? t('marksSourceThisYear')
+      : marksSource === 'last_year'
+      ? t('marksSourceLastYear')
+      : ''
 
   const areaNames = interestAreas.map((id) => {
     const translated = t(`area_${id}_name`)
@@ -136,19 +145,32 @@ export default function Result() {
           </div>
         </div>
 
-        {/* 2. Marks as Simple Bars */}
+        {/* 2. Marks as Simple Bars (or friendly skipped-marks note) */}
         <div className="mt-6 border-t border-slate-200 pt-6">
-          <h2 className="text-lg font-bold text-slate-900">{t('yourMarksHeading')}</h2>
-          <div className="mt-4 space-y-4">
-            {Object.entries(marks).map(([subj, score]) => (
-              <ScoreBar
-                key={subj}
-                label={subj === 'Language' ? t('subjLanguageOdiaHindi') : tSubject(subj)}
-                score={score}
-                colorClass="bg-teal-600"
-              />
-            ))}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-lg font-bold text-slate-900">{t('yourMarksHeading')}</h2>
+            {hasMarks && marksSourceText && (
+              <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+                {marksSourceText}
+              </span>
+            )}
           </div>
+          {hasMarks ? (
+            <div className="mt-4 space-y-4">
+              {Object.entries(marks).map(([subj, score]) => (
+                <ScoreBar
+                  key={subj}
+                  label={subj === 'Language' ? t('subjLanguageOdiaHindi') : tSubject(subj)}
+                  score={score}
+                  colorClass="bg-teal-600"
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-base text-amber-950">
+              {t('marksSkippedResultNote')}
+            </div>
+          )}
         </div>
 
         {/* 3. Skill Check Band + Creative Strengths + 2 Friendly Tips */}
